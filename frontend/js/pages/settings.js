@@ -361,6 +361,106 @@ export function renderSettingsPage(state, actions) {
   }
   loadCompanionAndNotifs();
 
+  // Backup & Restore panel
+  const backupHost = el("div", { className: "stack-sm" }, el("span", { className: "muted", text: t(lang, "loading") }));
+  async function loadBackups() {
+    try {
+      const history = await apiRequest("/api/backup/history");
+      clear(backupHost);
+
+      const destTypeSel = selectEl(
+        [
+          ["local", t(lang, "backup.destLocal")],
+          ["external", t(lang, "backup.destExternal")],
+          ["cloud", t(lang, "backup.destCloud")],
+        ],
+        "local"
+      );
+      const destPathIn = el("input", { className: "input", type: "text", placeholder: "D:\\LifeOS_Backups" });
+      const incAttChk = el("input", { type: "checkbox", checked: true });
+      const cloudConsentChk = el("input", { type: "checkbox" });
+
+      backupHost.appendChild(
+        el("div", { className: "form-grid" }, [
+          field(t(lang, "backup.destType"), destTypeSel),
+          field(t(lang, "backup.destPath"), destPathIn),
+        ])
+      );
+      backupHost.appendChild(checkboxField(t(lang, "backup.includeAttachments"), incAttChk));
+      backupHost.appendChild(checkboxField(t(lang, "backup.cloudConsent"), cloudConsentChk));
+      backupHost.appendChild(
+        el("div", {}, [
+          el("button", {
+            type: "button",
+            className: "btn btn-primary btn-sm",
+            text: t(lang, "backup.createBtn"),
+            onClick: async () => {
+              try {
+                await apiRequest("/api/backup/create", {
+                  method: "POST",
+                  body: {
+                    destination_type: destTypeSel.value,
+                    destination_dir: destPathIn.value.trim() || null,
+                    include_attachments: incAttChk.checked,
+                    cloud_consent: cloudConsentChk.checked,
+                  },
+                });
+                await loadBackups();
+              } catch (err) {
+                showToast(err.message, "error");
+              }
+            },
+          }),
+        ])
+      );
+
+      for (const b of history.slice(0, 8)) {
+        backupHost.appendChild(
+          el("div", { className: "session-row" }, [
+            el("div", {}, [
+              el("strong", { text: `${b.backup_type} • ${b.status}` }),
+              el("div", { className: "muted", text: `${b.file_path} (${Math.round(b.size_bytes / 1024)} KB)` }),
+            ]),
+            el("div", { className: "row-wrap" }, [
+              el("button", {
+                type: "button",
+                className: "btn btn-sm",
+                text: t(lang, "backup.verifyBtn"),
+                onClick: async () => {
+                  try {
+                    await apiRequest("/api/backup/verify", { method: "POST", body: { backup_id: b.id } });
+                    showToast(t(lang, "backup.verifiedOk"), "success");
+                    await loadBackups();
+                  } catch (err) {
+                    showToast(err.message, "error");
+                  }
+                },
+              }),
+              el("button", {
+                type: "button",
+                className: "btn btn-sm btn-danger",
+                text: t(lang, "backup.restoreBtn"),
+                onClick: async () => {
+                  try {
+                    await apiRequest("/api/backup/restore", { method: "POST", body: { backup_id: b.id } });
+                    showToast(t(lang, "backup.restoredOk"), "success");
+                    await loadBackups();
+                  } catch (err) {
+                    showToast(err.message, "error");
+                  }
+                },
+              }),
+            ]),
+          ])
+        );
+      }
+    } catch (err) {
+      clear(backupHost);
+      backupHost.appendChild(el("div", { className: "alert-error", text: err.message }));
+    }
+  }
+  loadBackups();
+
   return el("div", { className: "stack-md" }, [
     el("div", { className: "card-header", style: "margin-bottom:0;" }, [
       el("h1", { style: "margin:0; font-size:1.3rem;", text: t(lang, "settings.title") }),
@@ -406,6 +506,10 @@ export function renderSettingsPage(state, actions) {
     el("section", { className: "card stack-md" }, [
       el("h2", { className: "card-title", text: t(lang, "notifications.companionTitle") }),
       companionHost,
+    ]),
+    el("section", { className: "card stack-md" }, [
+      el("h2", { className: "card-title", text: t(lang, "backup.title") }),
+      backupHost,
     ]),
     el("section", { className: "card stack-md" }, [
       el("h2", { className: "card-title", text: t(lang, "settings.sections.security") }),

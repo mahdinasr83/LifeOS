@@ -3,6 +3,7 @@ import { refreshNotifications, renderNotificationBell } from "./components/notif
 import { renderSidebar } from "./components/sidebar.js";
 import { showToast } from "./components/toast.js";
 import { t } from "./i18n/index.js";
+import { renderAnalyticsPage } from "./pages/analytics.js";
 import { renderAuthPage } from "./pages/auth.js";
 import { renderCalendarPage } from "./pages/calendar.js";
 import { renderDashboardPage } from "./pages/dashboard.js";
@@ -164,7 +165,7 @@ function renderTopbar() {
 
 function renderPageContent() {
   if (state.currentPage === "dashboard") {
-    return renderDashboardPage(state);
+    return renderDashboardPage(state, actions);
   }
   if (state.currentPage === "calendar") {
     return renderCalendarPage(state);
@@ -186,6 +187,9 @@ function renderPageContent() {
   }
   if (state.currentPage === "inbox") {
     return renderInboxPage(state);
+  }
+  if (state.currentPage === "analytics") {
+    return renderAnalyticsPage(state);
   }
   if (state.currentPage === "settings") {
     return renderSettingsPage(state, actions);

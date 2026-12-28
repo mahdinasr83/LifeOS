@@ -3,7 +3,7 @@
 سامانه شخصی و محلی مدیریت زندگی، وظایف، تقویم شمسی/میلادی، اهداف، پروژه‌ها، عادت‌ها و یادداشت‌ها (**Local-first**, **Offline-capable**, **Windows + Local Web App**).
 
 ## وضعیت فعلی توسعه
-- **نسخه فعلی:** `0.7.0` (**Sprint 7 — سیستم اعلان‌ها و سرویس مستقل Windows Companion**)
+- **نسخه فعلی:** `0.8.0` (**Sprint 8 — داشبورد تعاملی، گزارش‌ها و تحلیل، مرور هفتگی جمعه، انگیزشی و Backup/Restore**)
 - **پشته فنی:** Python `3.14+`، FastAPI، SQLite (WAL + Foreign Keys)، Vanilla HTML5/CSS3/JS (PWA)، Windows Companion (`ctypes`/WinRT)
 
 ## راه‌اندازی سریع

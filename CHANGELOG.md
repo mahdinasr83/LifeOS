@@ -4,6 +4,13 @@ All notable changes to **LifeOS** will be documented in this file.
 
 The format is based on Semantic Versioning (`MAJOR.MINOR.PATCH`).
 
+## [0.8.0] - 2026-12-28 (Sprint 8: Full Dashboard, Analytics, Weekly Review, Motivation & Backup/Restore)
+### Added
+- Full interactive customizable Dashboard (`/api/dashboard/summary`, `/api/dashboard/quick-add`, `/api/dashboard/widgets`) with date navigation, live timer bar, Quick Add (Task/Note/Event), today tasks/schedule/habits, overdue alerts, active goals/projects, and widget reordering/visibility.
+- Analytics & Periodic Reports (`/api/reports/overview`, `/api/reports/periodic`) with category time distribution, estimated-vs-actual variance, period-over-period comparisons, 9-step Friday Weekly Review Wizard (`/api/weekly-reviews`), and non-competitive Milestone Achievements (`/api/achievements`).
+- Verified ZIP Backup & Restore (`/api/backup`) bundling hot SQLite snapshots + managed attachments + SHA-256 manifest, integrity checks, retention pruning, cloud consent guard, and pre-restore safety snapshots.
+- Full bilingual Dashboard, Analytics/Weekly Review, and Backup/Restore UI pages.
+
 ## [0.7.0] - 2026-12-28 (Sprint 7: Notifications Engine & Windows Companion)
 ### Added
 - Comprehensive notification evaluator and queue (`/api/notifications`) supporting task reminders, upcoming events, daily habit reminders, overdue alerts, daily summary digests, schedule conflicts, and Friday weekly review prompts with per-type toggles and deduplication.
