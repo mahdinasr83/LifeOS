@@ -1,0 +1,76 @@
+"""FastAPI application factory, lifespan management, and router registration."""
+
+from __future__ import annotations
+
+from contextlib import asynccontextmanager
+from pathlib import Path
+
+from fastapi import FastAPI
+from fastapi.responses import FileResponse, JSONResponse
+from fastapi.staticfiles import StaticFiles
+
+from backend.config import Settings, get_settings
+from backend.core.database import DatabaseManager
+from backend.core.exceptions import register_exception_handlers
+from backend.core.migrations import apply_migrations
+from backend.modules.system.router import router as system_router
+
+
+def create_app(settings: Settings | None = None) -> FastAPI:
+    """Create and configure the LifeOS FastAPI application."""
+    resolved_settings = settings or get_settings()
+    db = DatabaseManager(resolved_settings.effective_db_path)
+
+    @asynccontextmanager
+    async def lifespan(app: FastAPI):
+        app.state.settings.ensure_directories()
+        apply_migrations(
+            app.state.db,
+            app.state.settings.migrations_dir,
+            pre_migration_backup_dir=app.state.settings.pre_migration_backups_dir,
+        )
+        yield
+
+    app = FastAPI(
+        title=resolved_settings.app_name,
+        version=resolved_settings.app_version,
+        description="Local-first Personal Life Management System API",
+        lifespan=lifespan,
+    )
+    app.state.settings = resolved_settings
+    app.state.db = db
+
+    register_exception_handlers(app)
+    app.include_router(system_router)
+
+    frontend_dir = Path(resolved_settings.frontend_dir)
+    if frontend_dir.exists():
+        static_css = frontend_dir / "css"
+        static_js = frontend_dir / "js"
+        static_assets = frontend_dir / "assets"
+        if static_css.exists():
+            app.mount("/css", StaticFiles(directory=str(static_css)), name="css")
+        if static_js.exists():
+            app.mount("/js", StaticFiles(directory=str(static_js)), name="js")
+        if static_assets.exists():
+            app.mount("/assets", StaticFiles(directory=str(static_assets)), name="assets")
+
+        @app.get("/", include_in_schema=False)
+        def serve_index() -> FileResponse:
+            return FileResponse(str(frontend_dir / "index.html"))
+    else:
+        @app.get("/", include_in_schema=False)
+        def root_status() -> JSONResponse:
+            return JSONResponse(
+                {
+                    "app": resolved_settings.app_name,
+                    "version": resolved_settings.app_version,
+                    "status": "running",
+                    "api_docs": "/docs",
+                }
+            )
+
+    return app
+
+
+app = create_app()

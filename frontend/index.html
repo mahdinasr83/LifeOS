@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LifeOS</title>
+  <link rel="stylesheet" href="/css/tokens.css" />
+</head>
+<body>
+  <main class="shell">
+    <section class="card">
+      <div style="display:flex; justify-content:space-between; align-items:center; gap:1rem; flex-wrap:wrap;">
+        <h1 style="margin:0; font-size:1.5rem;">LifeOS — سامانه یکپارچه مدیریت زندگی</h1>
+        <span id="health-badge" class="badge">در حال بررسی...</span>
+      </div>
+      <p style="color:var(--text-secondary); margin-top:0.5rem;">
+        زیرساخت هسته (Sprint 1): Backend، پایگاه داده SQLite، سیستم Migration و موتور تقویم شمسی/میلادی.
+      </p>
+      <div class="meta-grid" id="status-grid">
+        <div class="meta-item">
+          <span class="meta-label">نسخه برنامه / دیتابیس</span>
+          <span class="meta-value" id="versions-val">—</span>
+        </div>
+        <div class="meta-item">
+          <span class="meta-label">تاریخ شمسی (تهران)</span>
+          <span class="meta-value" id="jalali-val">—</span>
+        </div>
+        <div class="meta-item">
+          <span class="meta-label">تاریخ میلادی</span>
+          <span class="meta-value" id="gregorian-val">—</span>
+        </div>
+        <div class="meta-item">
+          <span class="meta-label">ساعت محلی (Asia/Tehran)</span>
+          <span class="meta-value" id="time-val">—</span>
+        </div>
+      </div>
+    </section>
+  </main>
+  <script>
+    async function loadSystemStatus() {
+      const badge = document.getElementById("health-badge");
+      try {
+        const res = await fetch("/api/system/health");
+        if (!res.ok) throw new Error("HTTP " + res.status);
+        const data = await res.json();
+        badge.textContent = data.status === "ok" ? "سرویس فعال و متصل" : "وضعیت نیازمند بررسی";
+        document.getElementById("versions-val").textContent = `v${data.app_version} / DB v${data.schema_version}`;
+        document.getElementById("jalali-val").textContent =
+          `${data.current_date.weekday.fa}، ${data.current_date.jalali.formatted_fa}`;
+        document.getElementById("gregorian-val").textContent = data.current_date.gregorian.formatted;
+        document.getElementById("time-val").textContent = data.current_date.local_time || "—";
+      } catch (err) {
+        badge.textContent = "خطا در اتصال به API";
+      }
+    }
+    loadSystemStatus();
+  </script>
+</body>
+</html>

@@ -1,0 +1,55 @@
+# Python & virtual environments
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.Python
+.venv/
+venv/
+env/
+.pytest_cache/
+.coverage
+htmlcov/
+dist/
+build/
+
+# Environment & local secret configs (NEVER commit real .env files)
+.env
+.env.*
+!.env.example
+
+# LifeOS runtime data, SQLite databases, backups, attachments, and logs
+data/
+demo_data/
+backups/
+attachments/
+logs/
+tmp/
+*.db
+*.db-wal
+*.db-shm
+*.sqlite
+*.sqlite3
+*.bak
+*.zip
+
+# Keys, certificates, tokens, and Windows DPAPI / vault files
+*.key
+*.pem
+*.p12
+*.pfx
+*.crt
+*.dpapi
+*.vault
+*.token
+*secrets*.json
+*credentials*.json
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+*.swp
+*.swo
