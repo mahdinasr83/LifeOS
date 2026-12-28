@@ -800,6 +800,54 @@ class AIService:
             "created_suggestions": created_suggestions,
         }
 
+    def test_connection(self) -> dict[str, Any]:
+        """Run a lightweight connectivity test against the configured AI provider & DPAPI key."""
+        cfg = self.get_config()
+        provider = cfg["provider"]
+        model = cfg["model"] or DEFAULT_MODELS.get(provider, "")
+        if provider == "none":
+            return {
+                "ok": False,
+                "provider": provider,
+                "model": model,
+                "status": "offline",
+                "reply": "",
+                "error_message": "Select an AI provider (e.g. Google Gemini) first.",
+            }
+
+        api_key = self._safe_get_api_key()
+        outcome = invoke_llm_provider(
+            provider=provider,
+            model=model,
+            base_url=cfg["base_url"],
+            api_key=api_key,
+            system_prompt="Reply strictly with: OK",
+            user_prompt="Connection check.",
+            client_factory=self.client_factory,
+        )
+        self._record_request(
+            provider=provider,
+            model=model,
+            action_type="chat",
+            prompt_summary="[connection_test]",
+            sent_payload={"connection_test": True},
+            response_summary=outcome.reply_text or outcome.error_message,
+            input_tokens=outcome.input_tokens,
+            output_tokens=outcome.output_tokens,
+            estimated_cost_usd=outcome.estimated_cost_usd,
+            status=outcome.status,
+            error_message=outcome.error_message,
+        )
+        return {
+            "ok": outcome.status == "success",
+            "provider": provider,
+            "model": model,
+            "status": outcome.status,
+            "reply": outcome.reply_text,
+            "error_message": outcome.error_message,
+            "estimated_cost_usd": outcome.estimated_cost_usd,
+        }
+
     def parse_natural_language(self, payload: AINLParseRequest) -> dict[str, Any]:
         """Parse FA/EN natural text into a confirmation-gated Task/Event/Note suggestion."""
         cfg = self.get_config()

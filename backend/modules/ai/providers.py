@@ -22,7 +22,7 @@ DEFAULT_BASE_URLS: dict[str, str] = {
 DEFAULT_MODELS: dict[str, str] = {
     "openai": "gpt-4o-mini",
     "anthropic": "claude-3-5-haiku-latest",
-    "gemini": "gemini-2.0-flash",
+    "gemini": "gemini-flash-lite-latest",
     "ollama": "llama3.1",
 }
 
@@ -34,6 +34,10 @@ MODEL_PRICING_PER_1M: dict[str, tuple[float, float]] = {
     "claude-3-5-haiku": (0.80, 4.00),
     "claude-3-5-sonnet": (3.00, 15.00),
     "claude-3-7-sonnet": (3.00, 15.00),
+    "gemini-flash-lite": (0.10, 0.40),
+    "gemini-flash-latest": (0.15, 0.60),
+    "gemini-3.1-flash-lite": (0.10, 0.40),
+    "gemini-3.8-flash": (0.20, 0.80),
     "gemini-2.0-flash": (0.10, 0.40),
     "gemini-2.5-flash": (0.15, 0.60),
     "gemini-2.5-pro": (1.25, 10.00),
@@ -239,8 +243,10 @@ def invoke_llm_provider(
             elif provider == "gemini":
                 resp = client.post(
                     f"{resolved_url}/models/{resolved_model}:generateContent",
-                    params={"key": str(api_key)},
-                    headers={"Content-Type": "application/json"},
+                    headers={
+                        "x-goog-api-key": str(api_key),
+                        "Content-Type": "application/json",
+                    },
                     json={
                         "systemInstruction": {"parts": [{"text": system_prompt}]},
                         "contents": [{"role": "user", "parts": [{"text": user_prompt}]}],
@@ -256,7 +262,9 @@ def invoke_llm_provider(
                     else []
                 )
                 text = "".join(
-                    p.get("text", "") for p in parts if isinstance(p, dict)
+                    p.get("text", "")
+                    for p in parts
+                    if isinstance(p, dict) and not p.get("thought")
                 )
                 usage = body.get("usageMetadata") or {}
                 in_tok = int(usage.get("promptTokenCount") or fallback_in_tokens)
@@ -294,6 +302,17 @@ def invoke_llm_provider(
 
     except httpx.HTTPStatusError as exc:
         status_code = exc.response.status_code if exc.response is not None else 0
+        detail_msg = ""
+        if exc.response is not None:
+            try:
+                err_json = exc.response.json()
+                if isinstance(err_json, dict):
+                    err_obj = err_json.get("error")
+                    if isinstance(err_obj, dict) and err_obj.get("message"):
+                        detail_msg = str(err_obj["message"])[:200]
+            except Exception:
+                detail_msg = ""
+        msg = f"Provider HTTP {status_code}: {detail_msg}" if detail_msg else f"Provider HTTP error ({status_code})."
         return ProviderResult(
             status="error",
             reply_text="",
@@ -301,7 +320,7 @@ def invoke_llm_provider(
             input_tokens=fallback_in_tokens,
             output_tokens=0,
             estimated_cost_usd=0.0,
-            error_message=f"Provider HTTP error ({status_code}).",
+            error_message=msg,
         )
     except (httpx.RequestError, OSError, ValueError) as exc:
         return ProviderResult(

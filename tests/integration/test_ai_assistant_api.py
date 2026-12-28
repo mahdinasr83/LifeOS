@@ -216,6 +216,10 @@ def test_llm_structured_suggestions_inbox_triage_and_quota_limit(isolated_settin
         assert hist["summary"]["daily_requests_used"] == 1
         assert hist["summary"]["total_input_tokens"] == 120
 
+        test_conn = client.post("/api/ai/test", headers=headers)
+        assert test_conn.status_code == 200
+        assert test_conn.json()["ok"] is True
+
 
 def test_network_disconnect_during_enabled_ai_falls_back_cleanly(isolated_settings: Settings) -> None:
     app = create_app(isolated_settings)

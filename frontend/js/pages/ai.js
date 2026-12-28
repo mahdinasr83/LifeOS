@@ -368,6 +368,21 @@ export function renderAiPage(state) {
     }));
     const modelIn = el("input", { className: "input", type: "text", value: cfg.model || "" });
     const baseUrlIn = el("input", { className: "input", type: "text", value: cfg.base_url || "" });
+    const providerDefaults = {
+      none: ["", ""],
+      openai: ["gpt-4o-mini", "https://api.openai.com/v1"],
+      anthropic: ["claude-3-5-haiku-latest", "https://api.anthropic.com/v1"],
+      gemini: ["gemini-flash-lite-latest", "https://generativelanguage.googleapis.com/v1beta"],
+      ollama: ["llama3.1", "http://127.0.0.1:11434"],
+      custom: [cfg.model || "", cfg.base_url || ""],
+    };
+    providerSel.addEventListener("change", () => {
+      const def = providerDefaults[providerSel.value];
+      if (def) {
+        modelIn.value = def[0];
+        baseUrlIn.value = def[1];
+      }
+    });
     const dailyIn = el("input", { className: "input", type: "number", value: String(cfg.daily_request_limit || 50) });
     const budgetIn = el("input", { className: "input", type: "number", step: "0.5", value: String(cfg.monthly_budget_usd ?? 10) });
     const keyIn = el("input", { className: "input", type: "password", placeholder: cfg.api_key_masked || t(lang, "ai.apiKeyPlaceholder") });
@@ -382,7 +397,7 @@ export function renderAiPage(state) {
         el("div", { className: "field" }, [el("label", { text: t(lang, "ai.dailyLimitLabel") }), dailyIn]),
         el("div", { className: "field" }, [el("label", { text: t(lang, "ai.monthlyBudgetLabel") }), budgetIn]),
       ]),
-      el("div", {}, [
+      el("div", { className: "row-wrap" }, [
         el("button", {
           type: "button",
           className: "btn btn-primary",
@@ -400,6 +415,25 @@ export function renderAiPage(state) {
                   monthly_budget_usd: Number(budgetIn.value) || 0,
                 },
               });
+              showToast(t(lang, "settings.savedToast"), "success");
+              await refreshAll();
+            } catch (err) {
+              showToast(err.message, "error");
+            }
+          },
+        }),
+        el("button", {
+          type: "button",
+          className: "btn",
+          text: t(lang, "ai.testConnBtn"),
+          onClick: async () => {
+            try {
+              const res = await apiRequest("/api/ai/test", { method: "POST" });
+              if (res.ok) {
+                showToast(`${t(lang, "ai.testConnOk")} (${res.reply})`, "success");
+              } else {
+                showToast(res.error_message || t(lang, "ai.testConnFail"), "error");
+              }
               await refreshAll();
             } catch (err) {
               showToast(err.message, "error");

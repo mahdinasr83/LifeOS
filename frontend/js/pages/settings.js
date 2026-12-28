@@ -499,6 +499,19 @@ export function renderSettingsPage(state, actions) {
         cfg.provider || "none"
       );
       const modIn = el("input", { className: "input", type: "text", value: cfg.model || "" });
+      const provDefaults = {
+        none: "",
+        openai: "gpt-4o-mini",
+        anthropic: "claude-3-5-haiku-latest",
+        gemini: "gemini-flash-lite-latest",
+        ollama: "llama3.1",
+        custom: cfg.model || "",
+      };
+      provSel.addEventListener("change", () => {
+        if (provSel.value in provDefaults) {
+          modIn.value = provDefaults[provSel.value];
+        }
+      });
       const keyIn = el("input", { className: "input", type: "password", placeholder: cfg.api_key_masked || t(lang, "ai.apiKeyPlaceholder") });
       aiHost.appendChild(checkboxField(t(lang, "ai.enabledLabel"), enChk));
       aiHost.appendChild(
@@ -514,11 +527,16 @@ export function renderSettingsPage(state, actions) {
             className: "btn btn-primary btn-sm",
             text: t(lang, "ai.saveConfigBtn"),
             onClick: async () => {
-              await apiRequest("/api/ai/config", {
-                method: "PUT",
-                body: { enabled: enChk.checked, provider: provSel.value, model: modIn.value.trim() },
-              });
-              await loadAiConfig();
+              try {
+                await apiRequest("/api/ai/config", {
+                  method: "PUT",
+                  body: { enabled: enChk.checked, provider: provSel.value, model: modIn.value.trim() },
+                });
+                showToast(t(lang, "settings.savedToast"), "success");
+                await loadAiConfig();
+              } catch (err) {
+                showToast(err.message, "error");
+              }
             },
           }),
           el("div", { style: "flex:1; min-width:180px;" }, keyIn),
@@ -528,10 +546,27 @@ export function renderSettingsPage(state, actions) {
             text: t(lang, "ai.saveKeyBtn"),
             onClick: async () => {
               if (!keyIn.value.trim()) return;
-              await apiRequest("/api/ai/api-key", { method: "PUT", body: { api_key: keyIn.value.trim() } });
-              keyIn.value = "";
-              showToast(t(lang, "ai.keySaved"), "success");
-              await loadAiConfig();
+              try {
+                await apiRequest("/api/ai/api-key", { method: "PUT", body: { api_key: keyIn.value.trim() } });
+                keyIn.value = "";
+                showToast(t(lang, "ai.keySaved"), "success");
+                await loadAiConfig();
+              } catch (err) {
+                showToast(err.message, "error");
+              }
+            },
+          }),
+          el("button", {
+            type: "button",
+            className: "btn btn-sm",
+            text: t(lang, "ai.testConnBtn"),
+            onClick: async () => {
+              try {
+                const res = await apiRequest("/api/ai/test", { method: "POST" });
+                showToast(res.ok ? `${t(lang, "ai.testConnOk")} (${res.reply})` : (res.error_message || t(lang, "ai.testConnFail")), res.ok ? "success" : "error");
+              } catch (err) {
+                showToast(err.message, "error");
+              }
             },
           }),
         ])

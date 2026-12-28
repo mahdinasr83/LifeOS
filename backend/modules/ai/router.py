@@ -71,6 +71,11 @@ def ai_chat(payload: AIChatRequest, request: Request) -> dict:
     return _get_service(request).chat(payload)
 
 
+@router.post("/test")
+def ai_test_connection(request: Request) -> dict:
+    return _get_service(request).test_connection()
+
+
 @router.post("/parse-nl")
 def ai_parse_nl(payload: AINLParseRequest, request: Request) -> dict:
     return _get_service(request).parse_natural_language(payload)
