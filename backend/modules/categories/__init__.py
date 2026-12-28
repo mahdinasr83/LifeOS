@@ -1,0 +1,1 @@
+"""Life categories CRUD module."""

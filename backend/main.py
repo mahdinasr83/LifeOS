@@ -15,8 +15,11 @@ from backend.core.exceptions import register_exception_handlers
 from backend.core.migrations import apply_migrations
 from backend.core.security import SecretVault
 from backend.modules.auth.router import router as auth_router
+from backend.modules.categories.router import router as categories_router
 from backend.modules.settings.router import router as settings_router
 from backend.modules.system.router import router as system_router
+from backend.modules.tags.router import router as tags_router
+from backend.modules.tasks.router import router as tasks_router
 
 
 def create_app(settings: Settings | None = None) -> FastAPI:
@@ -48,6 +51,9 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     app.include_router(system_router)
     app.include_router(auth_router)
     app.include_router(settings_router)
+    app.include_router(categories_router)
+    app.include_router(tags_router)
+    app.include_router(tasks_router)
 
     frontend_dir = Path(resolved_settings.frontend_dir)
     if frontend_dir.exists():

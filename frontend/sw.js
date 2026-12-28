@@ -1,4 +1,4 @@
-const CACHE_NAME = "lifeos-shell-v0.2.0";
+const CACHE_NAME = "lifeos-shell-v0.3.0";
 const SHELL_ASSETS = [
   "/",
   "/manifest.json",
@@ -18,6 +18,7 @@ const SHELL_ASSETS = [
   "/js/components/sidebar.js",
   "/js/pages/auth.js",
   "/js/pages/dashboard.js",
+  "/js/pages/tasks.js",
   "/js/pages/settings.js",
   "/js/pages/placeholder.js"
 ];

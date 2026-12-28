@@ -110,6 +110,90 @@ export default {
       revokedToast: "Session revoked."
     }
   },
+  tasks: {
+    title: "Tasks & Categories",
+    newTaskBtn: "+ New Task",
+    manageCategoriesBtn: "Manage Categories",
+    searchPlaceholder: "Search title or description...",
+    allStatuses: "All statuses",
+    allPriorities: "All priorities",
+    allCategories: "All categories",
+    noTasks: "No tasks match the current filters.",
+    status: {
+      pending: "Pending",
+      in_progress: "In Progress",
+      completed: "Completed",
+      overdue: "Overdue"
+    },
+    priority: {
+      low: "Low",
+      medium: "Medium",
+      high: "High",
+      urgent: "Urgent"
+    },
+    fields: {
+      title: "Task title",
+      description: "Description",
+      category: "Category",
+      priority: "Priority",
+      status: "Status",
+      plannedStart: "Planned start",
+      plannedEnd: "Planned end",
+      deadline: "Deadline",
+      estimatedMinutes: "Estimated minutes",
+      energyLevel: "Energy level",
+      tags: "Tags (comma-separated)"
+    },
+    actions: {
+      create: "Create Task",
+      cancel: "Cancel",
+      complete: "Complete",
+      reopen: "Reopen",
+      details: "Details",
+      delete: "Delete",
+      startTimer: "Start Timer",
+      stopTimer: "Stop Timer",
+      addManualTime: "+ Log Time",
+      addSubtask: "Add Subtask",
+      addDependency: "Add Prerequisite",
+      addReminder: "Add Reminder",
+      saveRecurrence: "Save Rule",
+      skipOccurrence: "Skip Occurrence",
+      clearRecurrence: "Clear Rule",
+      addCategory: "Add Category"
+    },
+    badges: {
+      overdue: "Overdue",
+      blocked: "Blocked",
+      actualTime: "Actual",
+      estimated: "Est.",
+      minuteShort: "min",
+      recurring: "Recurring"
+    },
+    panels: {
+      subtasks: "Subtasks",
+      dependencies: "Dependencies",
+      reminders: "Reminders",
+      recurrence: "Recurrence & History",
+      timeLogs: "Time Tracking",
+      history: "Change History"
+    },
+    categories: {
+      title: "Life Categories",
+      nameFa: "Persian name",
+      nameEn: "English name",
+      color: "Color",
+      description: "Description"
+    },
+    messages: {
+      created: "Task created.",
+      deleted: "Task deleted.",
+      timerStarted: "Timer started.",
+      timerStopped: "Timer stopped and time logged.",
+      categoryCreated: "Category created.",
+      categoryDeleted: "Category deleted."
+    }
+  },
   placeholder: {
     inDevelopment: "Scheduled for an Upcoming Sprint",
     description: "Database tables and navigation routing for this module are ready; full interactive functionality will be built in Sprints 3–10."

@@ -110,6 +110,90 @@ export default {
       revokedToast: "نشست لغو شد."
     }
   },
+  tasks: {
+    title: "مدیریت وظایف و دسته‌بندی‌ها",
+    newTaskBtn: "+ تسک جدید",
+    manageCategoriesBtn: "مدیریت دسته‌ها",
+    searchPlaceholder: "جست‌وجو در عنوان یا توضیحات...",
+    allStatuses: "همه وضعیت‌ها",
+    allPriorities: "همه اولویت‌ها",
+    allCategories: "همه دسته‌ها",
+    noTasks: "هنوز تسکی با این فیلتر ثبت نشده است.",
+    status: {
+      pending: "در انتظار",
+      in_progress: "در حال انجام",
+      completed: "تکمیل‌شده",
+      overdue: "عقب‌افتاده"
+    },
+    priority: {
+      low: "کم",
+      medium: "متوسط",
+      high: "زیاد",
+      urgent: "فوری"
+    },
+    fields: {
+      title: "عنوان تسک",
+      description: "توضیحات",
+      category: "دسته‌بندی",
+      priority: "اولویت",
+      status: "وضعیت",
+      plannedStart: "شروع برنامه‌ریزی‌شده",
+      plannedEnd: "پایان برنامه‌ریزی‌شده",
+      deadline: "موعد نهایی (Deadline)",
+      estimatedMinutes: "مدت تخمینی (دقیقه)",
+      energyLevel: "سطح انرژی",
+      tags: "برچسب‌ها (با کاما جدا کنید)"
+    },
+    actions: {
+      create: "ثبت تسک",
+      cancel: "انصراف",
+      complete: "تکمیل",
+      reopen: "بازگشایی",
+      details: "جزئیات",
+      delete: "حذف",
+      startTimer: "شروع تایمر",
+      stopTimer: "توقف تایمر",
+      addManualTime: "+ ثبت زمان دستی",
+      addSubtask: "افزودن زیرتسک",
+      addDependency: "افزودن پیش‌نیاز",
+      addReminder: "افزودن یادآوری",
+      saveRecurrence: "ذخیره تکرار",
+      skipOccurrence: "رد کردن نوبت فعلی",
+      clearRecurrence: "حذف تکرار",
+      addCategory: "افزودن دسته"
+    },
+    badges: {
+      overdue: "عقب‌افتاده",
+      blocked: "وابسته به پیش‌نیاز",
+      actualTime: "زمان واقعی",
+      estimated: "تخمین",
+      minuteShort: "دقیقه",
+      recurring: "تکرارشونده"
+    },
+    panels: {
+      subtasks: "زیرتسک‌ها",
+      dependencies: "وابستگی‌ها (پیش‌نیازها)",
+      reminders: "یادآوری‌ها",
+      recurrence: "تکرار و تاریخچه اجرا",
+      timeLogs: "ثبت زمان",
+      history: "تاریخچه تغییرات"
+    },
+    categories: {
+      title: "دسته‌بندی‌های زندگی",
+      nameFa: "نام فارسی",
+      nameEn: "نام انگلیسی",
+      color: "رنگ",
+      description: "توضیحات"
+    },
+    messages: {
+      created: "تسک با موفقیت ثبت شد.",
+      deleted: "تسک حذف شد.",
+      timerStarted: "تایمر تسک شروع شد.",
+      timerStopped: "تایمر متوقف و زمان ثبت شد.",
+      categoryCreated: "دسته جدید ایجاد شد.",
+      categoryDeleted: "دسته حذف شد."
+    }
+  },
   placeholder: {
     inDevelopment: "این بخش در مراحل بعدی اسپرینت پیاده‌سازی می‌شود",
     description: "زیرساخت دیتابیس و ناوبری این بخش آماده است و منطق کامل آن مطابق برنامه اسپرینت‌های ۳ تا ۱۰ اضافه خواهد شد."

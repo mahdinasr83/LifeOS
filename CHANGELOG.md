@@ -4,6 +4,12 @@ All notable changes to **LifeOS** will be documented in this file.
 
 The format is based on Semantic Versioning (`MAJOR.MINOR.PATCH`).
 
+## [0.3.0] - 2026-12-28 (Sprint 3: Categories, Tags, Tasks, Subtasks, Dependencies & Recurrence)
+### Added
+- Full CRUD for life categories (`/api/categories`) and tags (`/api/tags`) supporting custom colors, icons, descriptions, and safe task unlinking on category deletion.
+- Complete task management module (`/api/tasks`) with dynamic `is_overdue` computation, multi-filter search, subtasks, cycle-safe task dependencies with completion/scheduling blocking, multi-stage relative & absolute reminders, recurring rules (`daily`, `weekly`, `monthly`, `yearly`, `interval_days`, `custom`) with independent occurrence history, start/stop timer & manual time logs, and task change history audit trail.
+- Interactive bilingual Tasks & Categories page (`frontend/js/pages/tasks.js`) integrated into the RTL/LTR Light/Dark PWA shell.
+
 ## [0.2.0] - 2026-12-28 (Sprint 2: Auth, Security, Settings & Bilingual PWA Shell)
 ### Added
 - Single-user authentication (`backend/modules/auth/`) with Argon2id password hashing, HttpOnly cookie sessions, CSRF validation, loopback Origin checks, brute-force temporary lockout, and inactivity auto-lock.

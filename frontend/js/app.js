@@ -6,6 +6,7 @@ import { renderAuthPage } from "./pages/auth.js";
 import { renderDashboardPage } from "./pages/dashboard.js";
 import { renderPlaceholderPage } from "./pages/placeholder.js";
 import { renderSettingsPage } from "./pages/settings.js";
+import { renderTasksPage } from "./pages/tasks.js";
 import { clear, el } from "./utils/dom.js";
 import { applyUiPreferences, state } from "./utils/store.js";
 
@@ -155,6 +156,9 @@ function renderTopbar() {
 function renderPageContent() {
   if (state.currentPage === "dashboard") {
     return renderDashboardPage(state);
+  }
+  if (state.currentPage === "tasks") {
+    return renderTasksPage(state);
   }
   if (state.currentPage === "settings") {
     return renderSettingsPage(state, actions);

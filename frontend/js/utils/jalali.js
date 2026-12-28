@@ -38,3 +38,57 @@ export function gregorianToJalali(gy, gm, gd) {
     slash: `${jy}/${String(jm).padStart(2, "0")}/${String(jd).padStart(2, "0")}`,
   };
 }
+
+export function formatUtcForUi(utcIso, { calendar = "jalali", lang = "fa", timezone = "Asia/Tehran" } = {}) {
+  if (!utcIso) return "";
+  const dt = new Date(utcIso);
+  if (Number.isNaN(dt.getTime())) return utcIso;
+
+  const parts = new Intl.DateTimeFormat("en-CA", {
+    timeZone: timezone,
+    year: "numeric",
+    month: "2-digit",
+    day: "2-digit",
+    hour: "2-digit",
+    minute: "2-digit",
+    hour12: false,
+  }).formatToParts(dt);
+
+  const map = Object.fromEntries(parts.map((p) => [p.type, p.value]));
+  const gy = Number(map.year);
+  const gm = Number(map.month);
+  const gd = Number(map.day);
+  const timeStr = `${map.hour}:${map.minute}`;
+
+  if (calendar === "gregorian") {
+    return `${map.year}-${map.month}-${map.day} ${timeStr}`;
+  }
+  const j = gregorianToJalali(gy, gm, gd);
+  const mName = lang === "fa" ? j.monthNameFa : j.monthNameEn;
+  return `${j.day} ${mName} ${j.year} (${j.slash}) — ${timeStr}`;
+}
+
+export function utcIsoToLocalInput(utcIso, timezone = "Asia/Tehran") {
+  if (!utcIso) return "";
+  const dt = new Date(utcIso);
+  if (Number.isNaN(dt.getTime())) return "";
+  const parts = new Intl.DateTimeFormat("en-CA", {
+    timeZone: timezone,
+    year: "numeric",
+    month: "2-digit",
+    day: "2-digit",
+    hour: "2-digit",
+    minute: "2-digit",
+    hour12: false,
+  }).formatToParts(dt);
+  const map = Object.fromEntries(parts.map((p) => [p.type, p.value]));
+  return `${map.year}-${map.month}-${map.day}T${map.hour}:${map.minute}`;
+}
+
+export function localInputToUtcIso(localVal) {
+  if (!localVal) return null;
+  // Treat local input in Asia/Tehran (+03:30) or system offset cleanly via explicit Date
+  const dt = new Date(`${localVal}:00+03:30`);
+  if (Number.isNaN(dt.getTime())) return null;
+  return dt.toISOString().replace(".000Z", "Z");
+}
