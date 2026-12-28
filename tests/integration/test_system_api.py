@@ -4,6 +4,8 @@ from __future__ import annotations
 
 from fastapi.testclient import TestClient
 
+from backend.version import APP_VERSION
+
 
 def test_system_health_and_version_endpoints(client: TestClient) -> None:
     health_res = client.get("/api/system/health")
@@ -11,7 +13,7 @@ def test_system_health_and_version_endpoints(client: TestClient) -> None:
     health = health_res.json()
     assert health["status"] == "ok"
     assert health["app_name"] == "LifeOS"
-    assert health["app_version"] == "0.1.0"
+    assert health["app_version"] == APP_VERSION
     assert health["database_connected"] is True
     assert health["schema_version"] == 2
     assert health["current_date"]["timezone"] == "Asia/Tehran"
@@ -20,7 +22,7 @@ def test_system_health_and_version_endpoints(client: TestClient) -> None:
     ver_res = client.get("/api/system/version")
     assert ver_res.status_code == 200
     ver = ver_res.json()
-    assert ver["app_version"] == "0.1.0"
+    assert ver["app_version"] == APP_VERSION
     assert ver["schema_version"] == 2
     assert [m["version"] for m in ver["applied_migrations"]] == [1, 2]
 
@@ -52,8 +54,19 @@ def test_calendar_conversion_endpoint_and_error_envelope(client: TestClient) -> 
     assert bad_date.json()["error"]["code"] == "validation_error"
 
 
-def test_frontend_shell_served(client: TestClient) -> None:
+def test_frontend_shell_and_pwa_assets_served(client: TestClient) -> None:
     res = client.get("/")
     assert res.status_code == 200
     assert "LifeOS" in res.text
     assert 'dir="rtl"' in res.text
+
+    manifest = client.get("/manifest.json")
+    assert manifest.status_code == 200
+    assert manifest.json()["name"] == "LifeOS"
+
+    sw = client.get("/sw.js")
+    assert sw.status_code == 200
+    assert "CACHE_NAME" in sw.text
+
+    app_js = client.get("/js/app.js")
+    assert app_js.status_code == 200

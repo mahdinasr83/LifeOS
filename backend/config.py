@@ -97,6 +97,10 @@ class Settings(BaseSettings):
         return self.effective_data_dir / "logs"
 
     @property
+    def vault_dir(self) -> Path:
+        return self.effective_data_dir / "vault"
+
+    @property
     def migrations_dir(self) -> Path:
         return PROJECT_ROOT / "backend" / "migrations"
 
@@ -113,6 +117,7 @@ class Settings(BaseSettings):
             self.backups_dir,
             self.pre_migration_backups_dir,
             self.logs_dir,
+            self.vault_dir,
         ):
             directory.mkdir(parents=True, exist_ok=True)
 

@@ -13,6 +13,9 @@ from backend.config import Settings, get_settings
 from backend.core.database import DatabaseManager
 from backend.core.exceptions import register_exception_handlers
 from backend.core.migrations import apply_migrations
+from backend.core.security import SecretVault
+from backend.modules.auth.router import router as auth_router
+from backend.modules.settings.router import router as settings_router
 from backend.modules.system.router import router as system_router
 
 
@@ -39,9 +42,12 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     )
     app.state.settings = resolved_settings
     app.state.db = db
+    app.state.vault = SecretVault(resolved_settings.vault_dir)
 
     register_exception_handlers(app)
     app.include_router(system_router)
+    app.include_router(auth_router)
+    app.include_router(settings_router)
 
     frontend_dir = Path(resolved_settings.frontend_dir)
     if frontend_dir.exists():
@@ -54,6 +60,14 @@ def create_app(settings: Settings | None = None) -> FastAPI:
             app.mount("/js", StaticFiles(directory=str(static_js)), name="js")
         if static_assets.exists():
             app.mount("/assets", StaticFiles(directory=str(static_assets)), name="assets")
+
+        @app.get("/manifest.json", include_in_schema=False)
+        def serve_manifest() -> FileResponse:
+            return FileResponse(str(frontend_dir / "manifest.json"), media_type="application/manifest+json")
+
+        @app.get("/sw.js", include_in_schema=False)
+        def serve_sw() -> FileResponse:
+            return FileResponse(str(frontend_dir / "sw.js"), media_type="application/javascript")
 
         @app.get("/", include_in_schema=False)
         def serve_index() -> FileResponse:

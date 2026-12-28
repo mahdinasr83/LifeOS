@@ -3,8 +3,8 @@
 سامانه شخصی و محلی مدیریت زندگی، وظایف، تقویم شمسی/میلادی، اهداف، پروژه‌ها، عادت‌ها و یادداشت‌ها (**Local-first**, **Offline-capable**, **Windows + Local Web App**).
 
 ## وضعیت فعلی توسعه
-- **نسخه فعلی:** `0.1.0` (**Sprint 1 — زیرساخت پروژه، Backend، SQLite و Migration**)
-- **پشته فنی:** Python `3.14+`، FastAPI، SQLite (WAL + Foreign Keys)، Vanilla HTML/CSS/JS
+- **نسخه فعلی:** `0.2.0` (**Sprint 2 — احراز هویت Argon2id، تنظیمات، پوسته دوزبانه RTL/LTR و Light/Dark Theme**)
+- **پشته فنی:** Python `3.14+`، FastAPI، SQLite (WAL + Foreign Keys)، Vanilla HTML5/CSS3/JS (PWA)
 
 ## راه‌اندازی سریع
 ```powershell

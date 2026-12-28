@@ -4,6 +4,14 @@ All notable changes to **LifeOS** will be documented in this file.
 
 The format is based on Semantic Versioning (`MAJOR.MINOR.PATCH`).
 
+## [0.2.0] - 2026-12-28 (Sprint 2: Auth, Security, Settings & Bilingual PWA Shell)
+### Added
+- Single-user authentication (`backend/modules/auth/`) with Argon2id password hashing, HttpOnly cookie sessions, CSRF validation, loopback Origin checks, brute-force temporary lockout, and inactivity auto-lock.
+- Windows DPAPI `SecretVault` (`backend/core/security.py`) keeping sensitive secrets outside database and frontend assets.
+- Typed settings API (`backend/modules/settings/`) supporting General, Appearance, Menu order/visibility customization, Security, Notifications, and Reports.
+- Bilingual Persian (RTL default) & English (LTR) modular Vanilla JS PWA shell (`frontend/`) with Light/Dark theme switching, live accent/font sizing, and 11-section configurable navigation.
+- Public repository secret scanner (`scripts/check_public_safety.py`) and local Git pre-commit guard (`scripts/git-hooks/pre-commit`).
+
 ## [0.1.0] - 2026-12-28 (Sprint 1: Core Infrastructure)
 ### Added
 - Modular project directory layout (`backend/`, `frontend/`, `companion/`, `scripts/`, `docs/`, `tests/`).

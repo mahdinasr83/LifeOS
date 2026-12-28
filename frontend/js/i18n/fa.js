@@ -1,0 +1,117 @@
+export default {
+  appName: "LifeOS",
+  appTagline: "سامانه یکپارچه مدیریت زندگی",
+  loading: "در حال بارگذاری...",
+  nav: {
+    dashboard: "داشبورد",
+    calendar: "تقویم و برنامه‌ریز",
+    tasks: "وظایف",
+    goals: "اهداف",
+    projects: "پروژه‌ها",
+    habits: "عادت‌ها",
+    notes: "یادداشت‌ها",
+    inbox: "صندوق ورودی",
+    analytics: "گزارش‌ها و تحلیل",
+    ai: "دستیار هوشمند",
+    settings: "تنظیمات"
+  },
+  topbar: {
+    menuToggle: "منو",
+    lock: "قفل کردن",
+    logout: "خروج",
+    themeLight: "حالت روشن",
+    themeDark: "حالت تاریک",
+    switchLang: "English"
+  },
+  auth: {
+    setupTitle: "راه‌اندازی حساب شخصی LifeOS",
+    setupSubtitle: "نسخه اول به‌صورت تک‌کاربره و کاملاً محلی روی سیستم شما اجرا می‌شود.",
+    loginTitle: "ورود به LifeOS",
+    loginSubtitle: "برای دسترسی به اطلاعات شخصی خود وارد شوید.",
+    lockTitle: "نشست قفل شده است",
+    lockSubtitle: "برای ادامه کار رمز عبور خود را وارد کنید.",
+    username: "نام کاربری",
+    displayName: "نام نمایشی",
+    password: "رمز عبور (حداقل ۸ کاراکتر)",
+    currentPassword: "رمز عبور فعلی",
+    newPassword: "رمز عبور جدید",
+    createAccountBtn: "ایجاد حساب و شروع",
+    loginBtn: "ورود",
+    unlockBtn: "بازگشایی نشست",
+    logoutInstead: "خروج از حساب"
+  },
+  dashboard: {
+    welcome: "خوش آمدید",
+    systemOk: "سرویس محلی فعال",
+    systemDegraded: "نیازمند بررسی",
+    jalaliDate: "تاریخ شمسی",
+    gregorianDate: "تاریخ میلادی",
+    localTime: "ساعت تهران",
+    versions: "نسخه سامانه / دیتابیس",
+    sprintNoteTitle: "وضعیت مرحله توسعه (Sprint 2)",
+    sprintNoteBody: "زیرساخت احراز هویت امن (Argon2id)، مدیریت نشست‌ها، قفل خودکار، تنظیمات، پوسته دوزبانه RTL/LTR و حالت روشن/تاریک فعال است. ماژول‌های عملیاتی تسک، تقویم، اهداف، عادت‌ها و یادداشت‌ها در اسپرینت‌های بعدی به همین پوسته متصل می‌شوند."
+  },
+  settings: {
+    title: "تنظیمات برنامه",
+    saveBtn: "ذخیره تنظیمات",
+    savedToast: "تنظیمات با موفقیت ذخیره شد.",
+    sections: {
+      general: "تنظیمات عمومی و تقویم",
+      appearance: "ظاهر و تم",
+      menu: "چیدمان و نمایش منوی اصلی",
+      notifications: "اعلان‌ها و گزارش‌ها",
+      security: "امنیت، رمز عبور و نشست‌ها"
+    },
+    fields: {
+      language: "زبان رابط",
+      langFa: "فارسی (RTL)",
+      langEn: "انگلیسی (LTR)",
+      timezone: "منطقه زمانی",
+      calendar: "تقویم پیش‌فرض",
+      calJalali: "شمسی (جلالی)",
+      calGregorian: "میلادی",
+      weekStart: "شروع هفته",
+      weekSat: "شنبه",
+      weekSun: "یکشنبه",
+      weekMon: "دوشنبه",
+      dateFormat: "قالب تاریخ",
+      timeFormat: "قالب ساعت",
+      theme: "پوسته ظاهری",
+      primaryColor: "رنگ اصلی",
+      fontSize: "اندازه قلم",
+      fontSmall: "کوچک",
+      fontMedium: "متوسط",
+      fontLarge: "بزرگ",
+      autoLockMinutes: "قفل خودکار پس از عدم فعالیت (دقیقه، ۰ = غیرفعال)",
+      notifEnabled: "فعال‌سازی اعلان‌ها",
+      notifSound: "پخش صدا برای اعلان‌ها",
+      weeklyReviewDay: "روز مرور هفتگی",
+      dailyReport: "گزارش روزانه",
+      weeklyReport: "گزارش هفتگی",
+      monthlyReport: "گزارش ماهانه",
+      dailyEnergyDefault: "سطح انرژی پیش‌فرض روزانه"
+    },
+    menuEditor: {
+      moveUp: "بالا",
+      moveDown: "پایین",
+      visible: "نمایش",
+      lockedVisible: "همیشه فعال",
+      saveMenuBtn: "ذخیره چیدمان منو",
+      menuSavedToast: "چیدمان منو ذخیره شد."
+    },
+    security: {
+      changePasswordTitle: "تغییر رمز عبور",
+      changePasswordBtn: "به‌روزرسانی رمز عبور",
+      passwordUpdatedToast: "رمز عبور با موفقیت تغییر یافت.",
+      sessionsTitle: "نشست‌های فعال",
+      currentBadge: "نشست فعلی",
+      lockedBadge: "قفل‌شده",
+      revokeBtn: "لغو نشست",
+      revokedToast: "نشست لغو شد."
+    }
+  },
+  placeholder: {
+    inDevelopment: "این بخش در مراحل بعدی اسپرینت پیاده‌سازی می‌شود",
+    description: "زیرساخت دیتابیس و ناوبری این بخش آماده است و منطق کامل آن مطابق برنامه اسپرینت‌های ۳ تا ۱۰ اضافه خواهد شد."
+  }
+};

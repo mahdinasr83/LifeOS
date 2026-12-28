@@ -1,0 +1,16 @@
+{
+  "name": "LifeOS",
+  "short_name": "LifeOS",
+  "description": "Local-first Personal Life Management System",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#f8fafc",
+  "theme_color": "#2563eb",
+  "icons": [
+    {
+      "src": "/assets/icons/lifeos.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}
