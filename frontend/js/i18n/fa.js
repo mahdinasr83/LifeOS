@@ -424,6 +424,20 @@ export default {
       noItems: "موردی در این بخش وجود ندارد."
     }
   },
+  notifications: {
+    title: "اعلان‌ها و یادآوری‌ها",
+    refresh: "بررسی",
+    markAllRead: "خواندن همه",
+    read: "خوانده شد",
+    empty: "اعلان جدیدی وجود ندارد.",
+    companionTitle: "سرویس ویندوز و تنظیمات دقیق اعلان‌ها",
+    autostart: "اجرای خودکار Windows Companion هنگام ورود به ویندوز",
+    windowsAlerts: "ارسال اعلان بومی ویندوز (حتی پس از بستن مرورگر)",
+    leadMinutes: "یادآوری رویداد (دقیقه قبل)",
+    dailySummaryTime: "ساعت خلاصه روزانه",
+    savePrefsBtn: "ذخیره تنظیمات اعلان و Companion",
+    prefsSaved: "تنظیمات اعلان‌ها ذخیره شد."
+  },
   placeholder: {
     inDevelopment: "این بخش در مراحل بعدی اسپرینت پیاده‌سازی می‌شود",
     description: "زیرساخت دیتابیس و ناوبری این بخش آماده است و منطق کامل آن مطابق برنامه اسپرینت‌های ۳ تا ۱۰ اضافه خواهد شد."

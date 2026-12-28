@@ -1,4 +1,5 @@
 import { apiRequest, setAuthInvalidHandler } from "./api.js";
+import { refreshNotifications, renderNotificationBell } from "./components/notifications.js";
 import { renderSidebar } from "./components/sidebar.js";
 import { showToast } from "./components/toast.js";
 import { t } from "./i18n/index.js";
@@ -119,6 +120,7 @@ async function loadAuthenticatedState() {
 
   if (authStatus.authenticated && !authStatus.is_locked) {
     state.settings = await apiRequest("/api/settings");
+    await refreshNotifications();
   }
 }
 
@@ -143,6 +145,7 @@ function renderTopbar() {
     ]),
     el("div", { className: "topbar-end" }, [
       datePillText ? el("span", { className: "pill", text: datePillText }) : null,
+      renderNotificationBell(state),
       el("button", {
         type: "button",
         className: "btn btn-sm",

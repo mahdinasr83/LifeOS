@@ -2,12 +2,20 @@
 
 from __future__ import annotations
 
-from fastapi import APIRouter, Query, Request
+from fastapi import APIRouter, Depends, Query, Request
+from pydantic import BaseModel
 
+from backend.modules.auth.dependencies import require_active_session
+from backend.modules.auth.service import AuthenticatedSession
 from backend.modules.system.schemas import SystemHealthResponse, SystemVersionResponse
 from backend.modules.system.service import SystemService
+from companion.startup import get_startup_status, set_startup_enabled
 
 router = APIRouter(prefix="/api/system", tags=["System"])
+
+
+class CompanionStartupToggleRequest(BaseModel):
+    enabled: bool
 
 
 def _get_service(request: Request) -> SystemService:
@@ -37,3 +45,20 @@ def convert_calendar(
 ) -> dict:
     """Convert between Jalali and Gregorian dates and return full dual-calendar metadata."""
     return _get_service(request).convert_calendar_date(gregorian=gregorian, jalali=jalali)
+
+
+@router.get("/companion/startup")
+def companion_startup_status(
+    _session: AuthenticatedSession = Depends(require_active_session),
+) -> dict:
+    """Return Windows Companion auto-start registration status."""
+    return get_startup_status()
+
+
+@router.put("/companion/startup")
+def toggle_companion_startup(
+    payload: CompanionStartupToggleRequest,
+    _session: AuthenticatedSession = Depends(require_active_session),
+) -> dict:
+    """Enable or disable Windows Companion auto-start on user login."""
+    return set_startup_enabled(payload.enabled)

@@ -424,6 +424,20 @@ export default {
       noItems: "No items here."
     }
   },
+  notifications: {
+    title: "Notifications & Reminders",
+    refresh: "Check",
+    markAllRead: "Read All",
+    read: "Mark Read",
+    empty: "No notifications.",
+    companionTitle: "Windows Companion & Notification Channels",
+    autostart: "Start Windows Companion automatically on login",
+    windowsAlerts: "Native Windows Toast notifications (even after browser closes)",
+    leadMinutes: "Event lead reminder (minutes)",
+    dailySummaryTime: "Daily summary time",
+    savePrefsBtn: "Save Notification & Companion Settings",
+    prefsSaved: "Notification preferences saved."
+  },
   placeholder: {
     inDevelopment: "Scheduled for an Upcoming Sprint",
     description: "Database tables and navigation routing for this module are ready; full interactive functionality will be built in Sprints 3–10."

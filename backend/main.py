@@ -26,6 +26,7 @@ from backend.modules.goals.router import goals_router, milestones_router
 from backend.modules.habits.router import habit_logs_router, habits_router
 from backend.modules.inbox.router import router as inbox_router
 from backend.modules.notes.router import router as notes_router
+from backend.modules.notifications.router import router as notifications_router
 from backend.modules.projects.router import router as projects_router
 from backend.modules.settings.router import router as settings_router
 from backend.modules.system.router import router as system_router
@@ -76,6 +77,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     app.include_router(notes_router)
     app.include_router(attachments_router)
     app.include_router(inbox_router)
+    app.include_router(notifications_router)
 
     frontend_dir = Path(resolved_settings.frontend_dir)
     if frontend_dir.exists():

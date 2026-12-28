@@ -279,6 +279,88 @@ export function renderSettingsPage(state, actions) {
   }
   loadSessions();
 
+  // Companion & detailed notification preferences panel
+  const companionHost = el("div", { className: "stack-sm" }, el("span", { className: "muted", text: t(lang, "loading") }));
+  async function loadCompanionAndNotifs() {
+    try {
+      const [startup, nprefs] = await Promise.all([
+        apiRequest("/api/system/companion/startup"),
+        apiRequest("/api/notifications/preferences"),
+      ]);
+      clear(companionHost);
+
+      const autoChk = el("input", {
+        type: "checkbox",
+        checked: startup.enabled,
+        disabled: !startup.supported,
+        onChange: async (ev) => {
+          try {
+            await apiRequest("/api/system/companion/startup", {
+              method: "PUT",
+              body: { enabled: ev.target.checked },
+            });
+            showToast(t(lang, "notifications.prefsSaved"), "success");
+          } catch (err) {
+            showToast(err.message, "error");
+          }
+        },
+      });
+      const winToastChk = el("input", { type: "checkbox", checked: nprefs.windows_enabled });
+      const leadIn = el("input", { className: "input", type: "number", min: "0", max: "1440", value: String(nprefs.event_lead_minutes) });
+      const sumTimeIn = el("input", { className: "input", type: "time", value: nprefs.daily_summary_time });
+
+      const typeChecks = {};
+      for (const k of ["task", "event", "habit", "overdue", "daily_summary", "conflict", "weekly_review"]) {
+        typeChecks[k] = el("input", { type: "checkbox", checked: Boolean(nprefs.types?.[k]) });
+      }
+
+      companionHost.appendChild(checkboxField(t(lang, "notifications.autostart"), autoChk));
+      companionHost.appendChild(checkboxField(t(lang, "notifications.windowsAlerts"), winToastChk));
+      companionHost.appendChild(
+        el("div", { className: "form-grid" }, [
+          field(t(lang, "notifications.leadMinutes"), leadIn),
+          field(t(lang, "notifications.dailySummaryTime"), sumTimeIn),
+        ])
+      );
+      companionHost.appendChild(
+        el(
+          "div",
+          { className: "row-wrap" },
+          Object.entries(typeChecks).map(([key, chk]) => checkboxField(key, chk))
+        )
+      );
+      companionHost.appendChild(
+        el("div", {}, [
+          el("button", {
+            type: "button",
+            className: "btn btn-primary btn-sm",
+            text: t(lang, "notifications.savePrefsBtn"),
+            onClick: async () => {
+              const typesObj = {};
+              for (const [k, chk] of Object.entries(typeChecks)) {
+                typesObj[k] = chk.checked;
+              }
+              await apiRequest("/api/notifications/preferences", {
+                method: "PUT",
+                body: {
+                  windows_enabled: winToastChk.checked,
+                  event_lead_minutes: Number(leadIn.value) || 0,
+                  daily_summary_time: sumTimeIn.value || "08:30",
+                  types: typesObj,
+                },
+              });
+              showToast(t(lang, "notifications.prefsSaved"), "success");
+            },
+          }),
+        ])
+      );
+    } catch (err) {
+      clear(companionHost);
+      companionHost.appendChild(el("div", { className: "alert-error", text: err.message }));
+    }
+  }
+  loadCompanionAndNotifs();
+
   return el("div", { className: "stack-md" }, [
     el("div", { className: "card-header", style: "margin-bottom:0;" }, [
       el("h1", { style: "margin:0; font-size:1.3rem;", text: t(lang, "settings.title") }),
@@ -320,6 +402,10 @@ export function renderSettingsPage(state, actions) {
         checkboxField(t(lang, "settings.fields.monthlyReport"), monthlyReportChk),
         field(t(lang, "settings.fields.autoLockMinutes"), autoLockInput),
       ]),
+    ]),
+    el("section", { className: "card stack-md" }, [
+      el("h2", { className: "card-title", text: t(lang, "notifications.companionTitle") }),
+      companionHost,
     ]),
     el("section", { className: "card stack-md" }, [
       el("h2", { className: "card-title", text: t(lang, "settings.sections.security") }),

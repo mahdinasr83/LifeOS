@@ -4,6 +4,12 @@ All notable changes to **LifeOS** will be documented in this file.
 
 The format is based on Semantic Versioning (`MAJOR.MINOR.PATCH`).
 
+## [0.7.0] - 2026-12-28 (Sprint 7: Notifications Engine & Windows Companion)
+### Added
+- Comprehensive notification evaluator and queue (`/api/notifications`) supporting task reminders, upcoming events, daily habit reminders, overdue alerts, daily summary digests, schedule conflicts, and Friday weekly review prompts with per-type toggles and deduplication.
+- Standalone Windows Companion service (`companion/`) featuring backend process supervision, Win32 System Tray icon & menu, HKCU Windows auto-start management, DPAPI-authenticated local IPC polling, and native WinRT Toast notifications independent of browser lifecycle.
+- In-app topbar notification bell (`frontend/js/components/notifications.js`) and Companion/Notification channel controls in Settings.
+
 ## [0.6.0] - 2026-12-28 (Sprint 6: Habits, Notes, Inbox & Attachments)
 ### Added
 - Independent Habit Tracker (`/api/habits`, `/api/habit-logs`) supporting Simple and Quantified habits, daily/weekly adherence, streaks, 30-day continuity strips, and Jalali monthly reports.

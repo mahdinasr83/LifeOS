@@ -416,3 +416,40 @@
   max-height: 360px;
   overflow: auto;
 }
+
+.notif-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 5px;
+  border-radius: 999px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  background: var(--danger);
+  color: #ffffff;
+}
+
+.notif-dropdown {
+  position: absolute;
+  top: 110%;
+  inset-inline-end: 0;
+  width: 340px;
+  max-width: 90vw;
+  max-height: 440px;
+  overflow-y: auto;
+  z-index: 50;
+  box-shadow: var(--shadow-md);
+}
+
+.notif-item {
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+  padding: 0.55rem 0.7rem;
+}
+
+.notif-item.unread {
+  border-inline-start: 3px solid var(--accent);
+  background: var(--bg-subtle);
+}

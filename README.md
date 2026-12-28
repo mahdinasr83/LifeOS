@@ -3,12 +3,14 @@
 سامانه شخصی و محلی مدیریت زندگی، وظایف، تقویم شمسی/میلادی، اهداف، پروژه‌ها، عادت‌ها و یادداشت‌ها (**Local-first**, **Offline-capable**, **Windows + Local Web App**).
 
 ## وضعیت فعلی توسعه
-- **نسخه فعلی:** `0.6.0` (**Sprint 6 — ردیاب عادت‌ها، یادداشت‌ها، فایل‌های پیوست و صندوق ورودی سریع**)
-- **پشته فنی:** Python `3.14+`، FastAPI، SQLite (WAL + Foreign Keys)، Vanilla HTML5/CSS3/JS (PWA)
+- **نسخه فعلی:** `0.7.0` (**Sprint 7 — سیستم اعلان‌ها و سرویس مستقل Windows Companion**)
+- **پشته فنی:** Python `3.14+`، FastAPI، SQLite (WAL + Foreign Keys)، Vanilla HTML5/CSS3/JS (PWA)، Windows Companion (`ctypes`/WinRT)
 
 ## راه‌اندازی سریع
 ```powershell
 python run_lifeos.py
+# یا اجرای همراه ویندوز (System Tray + اعلان پس از بستن مرورگر + مدیریت Backend):
+python -m companion.app
 ```
 پس از اجرا، آدرس زیر در مرورگر در دسترس است:
 - رابط کاربری: `http://127.0.0.1:8420/`
