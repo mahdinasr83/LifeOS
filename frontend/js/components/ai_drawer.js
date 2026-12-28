@@ -1,7 +1,7 @@
 import { apiRequest } from "../api.js";
 import { showToast } from "./toast.js";
 import { t } from "../i18n/index.js";
-import { clear, el } from "../utils/dom.js";
+import { bindOutsideDismiss, clear, el, svgIcon } from "../utils/dom.js";
 
 const drawerState = {
   open: false,
@@ -30,7 +30,6 @@ export function renderAiFloatingDrawer(state, actions) {
       el("button", {
         type: "button",
         className: "btn btn-primary ai-fab",
-        text: `✦ ${t(lang, "ai.fabLabel")}`,
         onClick: () => {
           drawerState.open = !drawerState.open;
           if (drawerState.open) {
@@ -39,7 +38,10 @@ export function renderAiFloatingDrawer(state, actions) {
             paint();
           }
         },
-      })
+      }, [
+        svgIcon(["M12 2l2.4 7.4H22l-6.2 4.5 2.4 7.4L12 16.8l-6.2 4.5 2.4-7.4L2 9.4h7.6z"], 16),
+        el("span", { text: t(lang, "ai.fabLabel") }),
+      ])
     );
 
     if (!drawerState.open) return;
@@ -184,5 +186,14 @@ export function renderAiFloatingDrawer(state, actions) {
   }
 
   paint();
+  bindOutsideDismiss(
+    "ai_floating_drawer",
+    container,
+    () => drawerState.open,
+    () => {
+      drawerState.open = false;
+      paint();
+    }
+  );
   return container;
 }

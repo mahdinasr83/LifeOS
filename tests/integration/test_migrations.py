@@ -55,8 +55,8 @@ def test_initial_migrations_create_all_prd_tables_and_defaults(
         isolated_settings.migrations_dir,
         pre_migration_backup_dir=isolated_settings.pre_migration_backups_dir,
     )
-    assert applied == [1, 2]
-    assert get_schema_version(db_manager) == 2
+    assert applied == [1, 2, 3]
+    assert get_schema_version(db_manager) == 3
 
     # Idempotency check
     assert apply_migrations(db_manager, isolated_settings.migrations_dir) == []
@@ -121,8 +121,8 @@ def test_pre_migration_backup_and_atomic_rollback_on_failure(
             """
         )
 
-    # Add a broken migration 0003 (valid statement followed by invalid SQL)
-    (custom_migrations / "0003_broken_step.sql").write_text(
+    # Add a broken migration 0004 (valid statement followed by invalid SQL)
+    (custom_migrations / "0004_broken_step.sql").write_text(
         "CREATE TABLE temp_partial (id TEXT PRIMARY KEY);\nINVALID SQL STATEMENT HERE;",
         encoding="utf-8",
     )
@@ -135,11 +135,11 @@ def test_pre_migration_backup_and_atomic_rollback_on_failure(
         )
 
     # Pre-migration backup must exist
-    backups = list(isolated_settings.pre_migration_backups_dir.glob("lifeos_pre_v0002_to_v0003_*.db"))
+    backups = list(isolated_settings.pre_migration_backups_dir.glob("lifeos_pre_v0003_to_v0004_*.db"))
     assert len(backups) == 1
 
     # Schema version and existing data must be untouched; partial table rolled back
-    assert get_schema_version(db_manager) == 2
+    assert get_schema_version(db_manager) == 3
     with db_manager.connection() as conn:
         partial_exists = conn.execute(
             "SELECT 1 FROM sqlite_master WHERE type='table' AND name='temp_partial';"
@@ -148,20 +148,20 @@ def test_pre_migration_backup_and_atomic_rollback_on_failure(
         task = conn.execute("SELECT title FROM tasks WHERE id='t_keep';").fetchone()
         assert task is not None and task["title"] == "Preserve across migration"
 
-    # Replace 0003 with a valid migration and verify backup_history recording
-    (custom_migrations / "0003_add_sample_index.sql").write_text(
+    # Replace 0004 with a valid migration and verify backup_history recording
+    (custom_migrations / "0004_add_sample_index.sql").write_text(
         "CREATE INDEX IF NOT EXISTS idx_tasks_priority ON tasks(priority);",
         encoding="utf-8",
     )
-    (custom_migrations / "0003_broken_step.sql").unlink()
+    (custom_migrations / "0004_broken_step.sql").unlink()
 
     applied_now = apply_migrations(
         db_manager,
         custom_migrations,
         pre_migration_backup_dir=isolated_settings.pre_migration_backups_dir,
     )
-    assert applied_now == [3]
-    assert get_schema_version(db_manager) == 3
+    assert applied_now == [4]
+    assert get_schema_version(db_manager) == 4
 
     with db_manager.connection() as conn:
         history = conn.execute(
@@ -179,7 +179,7 @@ def test_checksum_tampering_detected(
     custom_migrations = tmp_path / "tamper_migrations"
     shutil.copytree(isolated_settings.migrations_dir, custom_migrations)
     apply_migrations(db_manager, custom_migrations)
-    assert len(get_applied_migrations(db_manager)) == 2
+    assert len(get_applied_migrations(db_manager)) == 3
 
     mig2 = custom_migrations / "0002_initial_defaults.sql"
     mig2.write_text(mig2.read_text(encoding="utf-8") + "\n-- edited", encoding="utf-8")

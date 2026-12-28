@@ -1,8 +1,10 @@
-const CACHE_NAME = "lifeos-shell-v1.0.0";
+const CACHE_NAME = "lifeos-shell-v1.1.0";
 const SHELL_ASSETS = [
   "/",
   "/manifest.json",
   "/assets/icons/lifeos.svg",
+  "/assets/fonts/Vazir-Regular.ttf",
+  "/assets/fonts/Vazir-Bold.ttf",
   "/css/tokens.css",
   "/css/layout.css",
   "/css/components.css",
@@ -18,6 +20,7 @@ const SHELL_ASSETS = [
   "/js/components/sidebar.js",
   "/js/components/notifications.js",
   "/js/components/ai_drawer.js",
+  "/js/components/deadline_picker.js",
   "/js/pages/auth.js",
   "/js/pages/dashboard.js",
   "/js/pages/calendar.js",

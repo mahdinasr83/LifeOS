@@ -15,6 +15,10 @@ from backend.modules.auth.schemas import (
     AuthStatusResponse,
     ChangePasswordRequest,
     LoginRequest,
+    RecoverPasswordRequest,
+    RecoveryInfoResponse,
+    RegenerateRecoveryKeyRequest,
+    SecurityQuestionUpdateRequest,
     SessionInfo,
     SetupRequest,
     UnlockRequest,
@@ -37,8 +41,8 @@ def _set_session_cookie(response: Response, raw_token: str) -> None:
     )
 
 
-def _session_payload(session: AuthenticatedSession) -> dict:
-    return {
+def _session_payload(session: AuthenticatedSession, *, recovery_key: str | None = None) -> dict:
+    payload = {
         "user": UserSummary(
             id=session.user_id,
             username=session.username,
@@ -47,6 +51,9 @@ def _session_payload(session: AuthenticatedSession) -> dict:
         "csrf_token": session.csrf_token,
         "expires_at": session.expires_at,
     }
+    if recovery_key is not None:
+        payload["recovery_key"] = recovery_key
+    return payload
 
 
 @router.get("/status", response_model=AuthStatusResponse)
@@ -59,15 +66,65 @@ def auth_status(request: Request) -> dict:
 def setup_account(payload: SetupRequest, request: Request, response: Response) -> dict:
     verify_localhost_origin(request)
     service = get_auth_service(request)
-    session, raw_token = service.setup_single_user(
+    session, raw_token, recovery_key = service.setup_single_user(
         username=payload.username,
         password=payload.password,
         display_name=payload.display_name,
+        security_question=payload.security_question,
+        security_answer=payload.security_answer,
         user_agent=request.headers.get("user-agent", ""),
         ip_address=request.client.host if request.client else "127.0.0.1",
     )
     _set_session_cookie(response, raw_token)
-    return _session_payload(session)
+    return _session_payload(session, recovery_key=recovery_key)
+
+
+@router.get("/recovery-info", response_model=RecoveryInfoResponse)
+def get_recovery_info(request: Request) -> dict:
+    return get_auth_service(request).get_recovery_info()
+
+
+@router.post("/recover", response_model=AuthSessionResponse)
+def recover_password(payload: RecoverPasswordRequest, request: Request, response: Response) -> dict:
+    verify_localhost_origin(request)
+    service = get_auth_service(request)
+    session, raw_token, rotated_key = service.recover_password(
+        username=payload.username,
+        new_password=payload.new_password,
+        recovery_key=payload.recovery_key,
+        security_answer=payload.security_answer,
+        user_agent=request.headers.get("user-agent", ""),
+        ip_address=request.client.host if request.client else "127.0.0.1",
+    )
+    _set_session_cookie(response, raw_token)
+    return _session_payload(session, recovery_key=rotated_key)
+
+
+@router.post("/recovery-key/regenerate")
+def regenerate_recovery_key(
+    payload: RegenerateRecoveryKeyRequest,
+    request: Request,
+    session: AuthenticatedSession = Depends(require_active_session),
+) -> dict:
+    new_key = get_auth_service(request).regenerate_recovery_key(
+        session,
+        current_password=payload.current_password,
+    )
+    return {"recovery_key": new_key}
+
+
+@router.put("/security-question", response_model=RecoveryInfoResponse)
+def update_security_question(
+    payload: SecurityQuestionUpdateRequest,
+    request: Request,
+    session: AuthenticatedSession = Depends(require_active_session),
+) -> dict:
+    return get_auth_service(request).set_security_question(
+        session,
+        current_password=payload.current_password,
+        security_question=payload.security_question,
+        security_answer=payload.security_answer,
+    )
 
 
 @router.post("/login", response_model=AuthSessionResponse)

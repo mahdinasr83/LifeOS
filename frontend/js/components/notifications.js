@@ -1,6 +1,6 @@
 import { apiRequest } from "../api.js";
 import { t } from "../i18n/index.js";
-import { clear, el } from "../utils/dom.js";
+import { bindOutsideDismiss, clear, el, svgIcon } from "../utils/dom.js";
 import { formatUtcForUi } from "../utils/jalali.js";
 import { showToast } from "./toast.js";
 
@@ -134,11 +134,20 @@ export function renderNotificationBell(state) {
         paintDropdown();
       },
     },
-    [el("span", { text: "🔔" }), badge]
+    [svgIcon(["M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9", "M13.73 21a2 2 0 0 1-3.46 0"], 17), badge]
   );
 
   paintDropdown();
   wrap.appendChild(bellBtn);
   wrap.appendChild(dropdown);
+  bindOutsideDismiss(
+    "notifications_bell",
+    wrap,
+    () => notifState.open,
+    () => {
+      notifState.open = false;
+      dropdown.style.display = "none";
+    }
+  );
   return wrap;
 }

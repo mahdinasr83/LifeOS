@@ -1,6 +1,6 @@
 [project]
 name = "lifeos"
-version = "1.0.0"
+version = "1.1.0"
 description = "LifeOS - Local-first Personal Life Management System"
 readme = "README.md"
 requires-python = ">=3.11"

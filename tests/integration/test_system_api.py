@@ -15,7 +15,7 @@ def test_system_health_and_version_endpoints(client: TestClient) -> None:
     assert health["app_name"] == "LifeOS"
     assert health["app_version"] == APP_VERSION
     assert health["database_connected"] is True
-    assert health["schema_version"] == 2
+    assert health["schema_version"] == 3
     assert health["current_date"]["timezone"] == "Asia/Tehran"
     assert health["current_date"]["week"]["starts_on"] == "saturday"
 
@@ -23,8 +23,8 @@ def test_system_health_and_version_endpoints(client: TestClient) -> None:
     assert ver_res.status_code == 200
     ver = ver_res.json()
     assert ver["app_version"] == APP_VERSION
-    assert ver["schema_version"] == 2
-    assert [m["version"] for m in ver["applied_migrations"]] == [1, 2]
+    assert ver["schema_version"] == 3
+    assert [m["version"] for m in ver["applied_migrations"]] == [1, 2, 3]
 
 
 def test_calendar_conversion_endpoint_and_error_envelope(client: TestClient) -> None:

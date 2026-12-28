@@ -1,3 +1,19 @@
+@font-face {
+  font-family: "LifeOSVazir";
+  src: url("/assets/fonts/Vazir-Regular.ttf") format("truetype");
+  font-weight: 100 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "LifeOSVazir";
+  src: url("/assets/fonts/Vazir-Bold.ttf") format("truetype");
+  font-weight: 600 900;
+  font-style: normal;
+  font-display: swap;
+}
+
 :root {
   --bg-page: #f5f7fb;
   --bg-surface: #ffffff;
@@ -22,7 +38,7 @@
   --radius-sm: 8px;
   --radius-md: 12px;
   --radius-lg: 16px;
-  --font-sans: "Vazirmatn", "Segoe UI", Tahoma, sans-serif;
+  --font-sans: "LifeOSVazir", "Vazirmatn", "Vazir", "Segoe UI", Tahoma, sans-serif;
   --font-size-base: 15px;
   --sidebar-width: 260px;
 }

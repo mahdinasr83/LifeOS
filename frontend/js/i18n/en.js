@@ -38,7 +38,21 @@ export default {
     createAccountBtn: "Create Account & Start",
     loginBtn: "Sign In",
     unlockBtn: "Unlock Session",
-    logoutInstead: "Sign out"
+    logoutInstead: "Sign out",
+    forgotPasswordBtn: "Forgot password?",
+    backToLoginBtn: "Back to Sign In",
+    recoveryTitle: "Secure Password Recovery",
+    recoverySubtitle: "Reset your password using your Recovery Key or personal Security Answer.",
+    recoveryKeyLabel: "Emergency Recovery Key (LIFEOS-...)",
+    securityQuestionLabel: "Personal Security Question (optional)",
+    securityAnswerLabel: "Security Answer",
+    recoverMethodKey: "Use Recovery Key",
+    recoverMethodQuestion: "Use Security Question",
+    recoverResetBtn: "Reset Password & Sign In",
+    recoverySavedBanner: "Account created! Save this one-time Emergency Recovery Key safely (shown once):",
+    copyKeyBtn: "Copy Key",
+    downloadKeyBtn: "Download .txt",
+    continueAppBtn: "Enter LifeOS"
   },
   dashboard: {
     welcome: "Welcome",
@@ -74,9 +88,27 @@ export default {
       ai_suggestions: "AI Suggestions"
     },
     emptyItem: "Nothing here.",
-    openAiBtn: "Open AI Assistant",
+    openAiBtn: "AI Assistant",
     completedToday: "Completed Today",
-    loggedToday: "Logged Today"
+    loggedToday: "Logged Today",
+    focusHeroTitle: "Today's Priority: Tasks & Schedule",
+    completionRingLabel: "Today Completion",
+    remainingTasks: "Remaining",
+    viewAllTasks: "All Tasks",
+    analyticsSnapshot: "Weekly Focus & Categories",
+    chartTasksStatus: "Today's Task Split",
+    chartWeeklyCategory: "Time by Category",
+    moreCardsToggle: "More Overview Cards",
+    urgentBadge: "Urgent Attention"
+  },
+  deadlinePicker: {
+    todayEvening: "Today 18:00",
+    tomorrowEvening: "Tomorrow 18:00",
+    inThreeDays: "+3 Days",
+    nextWeek: "Next Week",
+    none: "No Deadline",
+    selectedPrefix: "Due",
+    emptyHint: "No deadline set (pick a preset or date above)"
   },
   analytics: {
     title: "Reports, Analytics & Weekly Review",
@@ -173,6 +205,13 @@ export default {
       changePasswordTitle: "Change Password",
       changePasswordBtn: "Update Password",
       passwordUpdatedToast: "Password updated successfully.",
+      recoverySectionTitle: "Account Recovery (Forgot Password Safety)",
+      recoveryKeyStatusActive: "Emergency Recovery Key active",
+      recoveryKeyStatusNone: "No recovery key generated yet — create one now",
+      regenerateKeyBtn: "Generate / Rotate Recovery Key",
+      questionSetupTitle: "Personal Security Question",
+      saveQuestionBtn: "Save Security Question",
+      questionSavedToast: "Security question saved.",
       sessionsTitle: "Active Sessions",
       currentBadge: "Current",
       lockedBadge: "Locked",
@@ -291,7 +330,9 @@ export default {
       saveRecurrence: "Save Rule",
       skipOccurrence: "Skip Occurrence",
       clearRecurrence: "Clear Rule",
-      addCategory: "Add Category"
+      addCategory: "Add Category",
+      saveChanges: "Save Changes & Deadline",
+      optionalScheduleToggle: "Calendar Time Block (optional)"
     },
     badges: {
       overdue: "Overdue",
@@ -302,6 +343,7 @@ export default {
       recurring: "Recurring"
     },
     panels: {
+      editTask: "Edit Details & Deadline",
       subtasks: "Subtasks",
       dependencies: "Dependencies",
       reminders: "Reminders",

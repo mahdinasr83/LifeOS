@@ -223,3 +223,69 @@ def test_settings_language_theme_and_menu_customization_preserve_data(
     with db_manager.connection() as conn:
         t = conn.execute("SELECT title FROM tasks WHERE id='t1';").fetchone()
         assert t["title"] == "Keep across language switch"
+
+
+def test_account_recovery_key_rotation_and_security_question(isolated_settings: Settings) -> None:
+    app = create_app(isolated_settings)
+    with TestClient(app) as client:
+        setup = client.post(
+            "/api/auth/setup",
+            json={
+                "username": "recover_user",
+                "password": "InitialPass#2026",
+                "security_question": "Favorite city?",
+                "security_answer": "Tehran",
+            },
+        )
+        assert setup.status_code == 201
+        first_key = setup.json()["recovery_key"]
+        assert first_key and first_key.startswith("LIFEOS-")
+        csrf = setup.json()["csrf_token"]
+
+        info = client.get("/api/auth/recovery-info").json()
+        assert info["has_recovery_key"] is True
+        assert info["has_security_question"] is True
+        assert info["security_question"] == "Favorite city?"
+
+        # Log out and recover via one-time Recovery Key -> rotates to a new key
+        client.post("/api/auth/logout", headers={"X-CSRF-Token": csrf})
+        bad = client.post(
+            "/api/auth/recover",
+            json={"username": "recover_user", "new_password": "ResetPass#2027", "recovery_key": "LIFEOS-WRONG-0000-0000"},
+        )
+        assert bad.status_code == 401
+        assert bad.json()["error"]["code"] == "invalid_recovery_credentials"
+
+        ok_key = client.post(
+            "/api/auth/recover",
+            json={"username": "recover_user", "new_password": "ResetPass#2027", "recovery_key": first_key},
+        )
+        assert ok_key.status_code == 200
+        rotated_key = ok_key.json()["recovery_key"]
+        assert rotated_key and rotated_key != first_key
+        csrf2 = ok_key.json()["csrf_token"]
+
+        # Regenerate key explicitly and test Security Question recovery (case/whitespace insensitive)
+        regen = client.post(
+            "/api/auth/recovery-key/regenerate",
+            json={"current_password": "ResetPass#2027"},
+            headers={"X-CSRF-Token": csrf2},
+        )
+        assert regen.status_code == 200
+        assert regen.json()["recovery_key"] != rotated_key
+
+        client.post("/api/auth/logout", headers={"X-CSRF-Token": csrf2})
+        ok_q = client.post(
+            "/api/auth/recover",
+            json={"username": "recover_user", "new_password": "FinalPass#2028", "security_answer": "  tehran  "},
+        )
+        assert ok_q.status_code == 200
+
+        # Login with final recovered password succeeds
+        client.post("/api/auth/logout", headers={"X-CSRF-Token": ok_q.json()["csrf_token"]})
+        login = client.post(
+            "/api/auth/login",
+            json={"username": "recover_user", "password": "FinalPass#2028"},
+        )
+        assert login.status_code == 200
+

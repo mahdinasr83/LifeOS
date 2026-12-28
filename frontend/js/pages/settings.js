@@ -235,6 +235,125 @@ export function renderSettingsPage(state, actions) {
     ]
   );
 
+  // Account recovery manager (Recovery Key + Personal Security Question)
+  const recoveryHost = el("div", { className: "stack-sm" }, el("span", { className: "muted", text: t(lang, "loading") }));
+  async function loadRecoverySection() {
+    try {
+      const info = await apiRequest("/api/auth/recovery-info");
+      clear(recoveryHost);
+      const pwForKey = el("input", { className: "input", type: "password", placeholder: t(lang, "auth.currentPassword") });
+      const keyResultBox = el("div");
+      const pwForQ = el("input", { className: "input", type: "password", required: true });
+      const qIn = el("input", { className: "input", type: "text", required: true, value: info.security_question || "" });
+      const aIn = el("input", { className: "input", type: "text", required: true });
+
+      recoveryHost.appendChild(
+        el("div", { className: "row-wrap" }, [
+          el("span", {
+            className: info.has_recovery_key ? "pill pill-success" : "pill pill-warning",
+            text: info.has_recovery_key ? t(lang, "settings.security.recoveryKeyStatusActive") : t(lang, "settings.security.recoveryKeyStatusNone"),
+          }),
+          info.has_security_question
+            ? el("span", { className: "pill pill-accent", text: `${t(lang, "auth.securityQuestionLabel")}: ${info.security_question}` })
+            : null,
+        ].filter(Boolean))
+      );
+
+      recoveryHost.appendChild(
+        el("div", { className: "row-wrap" }, [
+          el("div", { style: "flex:1; min-width:180px;" }, pwForKey),
+          el("button", {
+            type: "button",
+            className: "btn btn-sm btn-primary",
+            text: t(lang, "settings.security.regenerateKeyBtn"),
+            onClick: async () => {
+              if (!pwForKey.value) return;
+              try {
+                const res = await apiRequest("/api/auth/recovery-key/regenerate", {
+                  method: "POST",
+                  body: { current_password: pwForKey.value },
+                });
+                pwForKey.value = "";
+                clear(keyResultBox);
+                keyResultBox.appendChild(
+                  el("div", { className: "stack-sm", style: "margin-top:0.4rem;" }, [
+                    el("div", { className: "recovery-key-badge", text: res.recovery_key }),
+                    el("div", { className: "row-wrap" }, [
+                      el("button", {
+                        type: "button",
+                        className: "btn btn-sm",
+                        text: t(lang, "auth.copyKeyBtn"),
+                        onClick: () => navigator.clipboard?.writeText(res.recovery_key),
+                      }),
+                      el("button", {
+                        type: "button",
+                        className: "btn btn-sm",
+                        text: t(lang, "auth.downloadKeyBtn"),
+                        onClick: () => {
+                          const blob = new Blob([`LifeOS Emergency Recovery Key:\n${res.recovery_key}\n`], { type: "text/plain;charset=utf-8" });
+                          const url = URL.createObjectURL(blob);
+                          const a = el("a", { href: url, download: "lifeos-recovery-key.txt" });
+                          document.body.appendChild(a);
+                          a.click();
+                          document.body.removeChild(a);
+                          URL.revokeObjectURL(url);
+                        },
+                      }),
+                    ]),
+                  ])
+                );
+              } catch (err) {
+                showToast(err.message, "error");
+              }
+            },
+          }),
+        ])
+      );
+      recoveryHost.appendChild(keyResultBox);
+
+      recoveryHost.appendChild(
+        el(
+          "form",
+          {
+            className: "form-grid",
+            style: "margin-top:0.5rem;",
+            onSubmit: async (ev) => {
+              ev.preventDefault();
+              try {
+                await apiRequest("/api/auth/security-question", {
+                  method: "PUT",
+                  body: {
+                    current_password: pwForQ.value,
+                    security_question: qIn.value,
+                    security_answer: aIn.value,
+                  },
+                });
+                pwForQ.value = "";
+                aIn.value = "";
+                showToast(t(lang, "settings.security.questionSavedToast"), "success");
+                await loadRecoverySection();
+              } catch (err) {
+                showToast(err.message, "error");
+              }
+            },
+          },
+          [
+            field(t(lang, "auth.currentPassword"), pwForQ),
+            field(t(lang, "auth.securityQuestionLabel"), qIn),
+            field(t(lang, "auth.securityAnswerLabel"), aIn),
+            el("div", { style: "display:flex; align-items:flex-end;" }, [
+              el("button", { type: "submit", className: "btn btn-sm", text: t(lang, "settings.security.saveQuestionBtn") }),
+            ]),
+          ]
+        )
+      );
+    } catch (err) {
+      clear(recoveryHost);
+      recoveryHost.appendChild(el("div", { className: "alert-error", text: err.message }));
+    }
+  }
+  loadRecoverySection();
+
   // Active sessions viewer
   const sessionsHost = el("div", { className: "stack-sm" }, el("span", { className: "muted", text: t(lang, "loading") }));
   async function loadSessions() {
@@ -524,6 +643,21 @@ export function renderSettingsPage(state, actions) {
   }
   loadBackups();
 
+  const securityCard = el("section", { id: "account-security", className: "card stack-md" }, [
+    el("h2", { className: "card-title", text: t(lang, "settings.sections.security") }),
+    el("h3", { style: "margin:0; font-size:0.95rem;", text: t(lang, "settings.security.changePasswordTitle") }),
+    pwForm,
+    el("h3", { style: "margin:0.5rem 0 0; font-size:0.95rem;", text: t(lang, "settings.security.recoverySectionTitle") }),
+    recoveryHost,
+    el("h3", { style: "margin:0.5rem 0 0; font-size:0.95rem;", text: t(lang, "settings.security.sessionsTitle") }),
+    sessionsHost,
+  ]);
+
+  if (state.scrollToAccount) {
+    state.scrollToAccount = false;
+    setTimeout(() => securityCard.scrollIntoView({ behavior: "smooth", block: "start" }), 60);
+  }
+
   return el("div", { className: "stack-md" }, [
     el("div", { className: "card-header", style: "margin-bottom:0;" }, [
       el("h1", { style: "margin:0; font-size:1.3rem;", text: t(lang, "settings.title") }),
@@ -587,13 +721,7 @@ export function renderSettingsPage(state, actions) {
       el("h2", { className: "card-title", text: t(lang, "backup.title") }),
       backupHost,
     ]),
-    el("section", { className: "card stack-md" }, [
-      el("h2", { className: "card-title", text: t(lang, "settings.sections.security") }),
-      el("h3", { style: "margin:0; font-size:0.95rem;", text: t(lang, "settings.security.changePasswordTitle") }),
-      pwForm,
-      el("h3", { style: "margin:0.5rem 0 0; font-size:0.95rem;", text: t(lang, "settings.security.sessionsTitle") }),
-      sessionsHost,
-    ]),
+    securityCard,
   ]);
 }
 

@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+import secrets
 from dataclasses import dataclass
 from datetime import timedelta
 
@@ -18,6 +19,7 @@ from backend.core.security import (
     generate_csrf_token,
     generate_session_token,
     hash_password,
+    hash_recovery_secret,
     hash_session_token,
     verify_csrf_token,
     verify_password,
@@ -28,6 +30,24 @@ SESSION_COOKIE_NAME = "lifeos_session"
 SESSION_TTL_DAYS = 7
 MAX_FAILED_ATTEMPTS = 5
 LOCKOUT_MINUTES = 5
+_RECOVERY_ALPHABET = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789"
+
+
+def generate_recovery_key() -> str:
+    """Generate a human-readable 16-character emergency recovery key."""
+    groups = [
+        "".join(secrets.choice(_RECOVERY_ALPHABET) for _ in range(4))
+        for _ in range(3)
+    ]
+    return f"LIFEOS-{'-'.join(groups)}"
+
+
+def _normalize_security_answer(answer: str) -> str:
+    return " ".join(answer.strip().lower().split())
+
+
+def _normalize_recovery_key(key: str) -> str:
+    return key.strip().upper()
 
 
 @dataclass(frozen=True)
@@ -71,11 +91,21 @@ class AuthService:
         username: str,
         password: str,
         display_name: str = "",
+        security_question: str = "",
+        security_answer: str = "",
         user_agent: str = "",
         ip_address: str = "127.0.0.1",
-    ) -> tuple[AuthenticatedSession, str]:
-        """Create the initial single user account and start an authenticated session."""
+    ) -> tuple[AuthenticatedSession, str, str]:
+        """Create the initial single user account and return session, token, and one-time recovery key."""
         pw_hash = hash_password(password)
+        recovery_key = generate_recovery_key()
+        recovery_hash = hash_recovery_secret(recovery_key)
+        clean_question = security_question.strip()
+        answer_hash = (
+            hash_recovery_secret(_normalize_security_answer(security_answer))
+            if clean_question and security_answer.strip()
+            else ""
+        )
         now_iso = utc_now_iso()
         user_id = new_id()
         clean_display = display_name.strip() or username
@@ -91,10 +121,22 @@ class AuthService:
                 """
                 INSERT INTO users (
                     id, username, password_hash, display_name,
+                    recovery_key_hash, security_question, security_answer_hash,
                     is_active, failed_attempts, last_login_at_utc, created_at, updated_at
-                ) VALUES (?, ?, ?, ?, 1, 0, ?, ?, ?);
+                ) VALUES (?, ?, ?, ?, ?, ?, ?, 1, 0, ?, ?, ?);
                 """,
-                (user_id, username, pw_hash, clean_display, now_iso, now_iso, now_iso),
+                (
+                    user_id,
+                    username,
+                    pw_hash,
+                    clean_display,
+                    recovery_hash,
+                    clean_question,
+                    answer_hash,
+                    now_iso,
+                    now_iso,
+                    now_iso,
+                ),
             )
             session_obj, raw_token = self._create_session_row(
                 conn,
@@ -105,7 +147,7 @@ class AuthService:
                 ip_address=ip_address,
             )
 
-        return session_obj, raw_token
+        return session_obj, raw_token, recovery_key
 
     @staticmethod
     def _record_failed_attempt(conn, user_row, now, now_iso: str) -> None:
@@ -482,6 +524,188 @@ class AuthService:
                 "UPDATE sessions SET last_activity_at = ? WHERE id = ?;",
                 (utc_now_iso(), session_id),
             )
+
+    def get_recovery_info(self) -> dict:
+        """Return safe recovery capabilities (never returning secrets or hashes)."""
+        with self.db.connection() as conn:
+            user = conn.execute(
+                "SELECT recovery_key_hash, security_question, security_answer_hash FROM users LIMIT 1;"
+            ).fetchone()
+        if user is None:
+            return {
+                "is_configured": False,
+                "has_recovery_key": False,
+                "has_security_question": False,
+                "security_question": "",
+            }
+        has_q = bool(user["security_question"] and user["security_answer_hash"])
+        return {
+            "is_configured": True,
+            "has_recovery_key": bool(user["recovery_key_hash"]),
+            "has_security_question": has_q,
+            "security_question": user["security_question"] if has_q else "",
+        }
+
+    def regenerate_recovery_key(
+        self,
+        session: AuthenticatedSession,
+        *,
+        current_password: str,
+    ) -> str:
+        """Issue a fresh one-time recovery key after confirming current password."""
+        new_key = generate_recovery_key()
+        key_hash = hash_recovery_secret(new_key)
+        now_iso = utc_now_iso()
+        with self.db.transaction() as conn:
+            user = conn.execute(
+                "SELECT password_hash FROM users WHERE id = ?;", (session.user_id,)
+            ).fetchone()
+            if user is None:
+                raise AuthenticationError("User not found.")
+            valid, _ = verify_password(current_password, user["password_hash"])
+            if not valid:
+                raise AuthenticationError("Current password is incorrect.", code="invalid_credentials")
+            conn.execute(
+                "UPDATE users SET recovery_key_hash = ?, updated_at = ? WHERE id = ?;",
+                (key_hash, now_iso, session.user_id),
+            )
+        return new_key
+
+    def set_security_question(
+        self,
+        session: AuthenticatedSession,
+        *,
+        current_password: str,
+        security_question: str,
+        security_answer: str,
+    ) -> dict:
+        """Store or update the user's personal recovery question and Argon2id-hashed answer."""
+        clean_q = security_question.strip()
+        clean_a = _normalize_security_answer(security_answer)
+        if not clean_q or len(clean_a) < 2:
+            raise ValidationError("Security question and answer cannot be empty.")
+        ans_hash = hash_recovery_secret(clean_a)
+        now_iso = utc_now_iso()
+        with self.db.transaction() as conn:
+            user = conn.execute(
+                "SELECT password_hash FROM users WHERE id = ?;", (session.user_id,)
+            ).fetchone()
+            if user is None:
+                raise AuthenticationError("User not found.")
+            valid, _ = verify_password(current_password, user["password_hash"])
+            if not valid:
+                raise AuthenticationError("Current password is incorrect.", code="invalid_credentials")
+            conn.execute(
+                """
+                UPDATE users
+                SET security_question = ?, security_answer_hash = ?, updated_at = ?
+                WHERE id = ?;
+                """,
+                (clean_q, ans_hash, now_iso, session.user_id),
+            )
+        return self.get_recovery_info()
+
+    def recover_password(
+        self,
+        *,
+        username: str,
+        new_password: str,
+        recovery_key: str | None = None,
+        security_answer: str | None = None,
+        user_agent: str = "",
+        ip_address: str = "127.0.0.1",
+    ) -> tuple[AuthenticatedSession, str, str | None]:
+        """Reset forgotten password using Recovery Key or Security Answer (Argon2id + brute-force safe)."""
+        if not (recovery_key and recovery_key.strip()) and not (security_answer and security_answer.strip()):
+            raise ValidationError(
+                "Provide either a recovery key or your security answer.",
+                code="recovery_credential_required",
+            )
+
+        now = utc_now()
+        now_iso = format_utc_iso(now)
+        new_pw_hash = hash_password(new_password)
+        rotated_key: str | None = None
+        auth_error: Exception | None = None
+        session_obj: AuthenticatedSession | None = None
+        raw_token = ""
+
+        with self.db.transaction() as conn:
+            user = conn.execute(
+                """
+                SELECT id, username, display_name, is_active,
+                       failed_attempts, locked_until_utc,
+                       recovery_key_hash, security_question, security_answer_hash
+                FROM users
+                WHERE username = ?;
+                """,
+                (username.strip(),),
+            ).fetchone()
+
+            if user is None:
+                auth_error = AuthenticationError("Invalid recovery credentials.", code="invalid_recovery_credentials")
+            elif not user["is_active"]:
+                auth_error = AuthorizationError("Account is disabled.", code="account_disabled")
+            elif user["locked_until_utc"] and parse_utc_iso(user["locked_until_utc"]) > now:
+                auth_error = AuthenticationError(
+                    "Too many failed attempts. Try again in a few minutes.",
+                    code="account_temporarily_locked",
+                    details={"locked_until_utc": user["locked_until_utc"]},
+                )
+            else:
+                verified = False
+                used_key = False
+                if recovery_key and recovery_key.strip() and user["recovery_key_hash"]:
+                    verified, _ = verify_password(
+                        _normalize_recovery_key(recovery_key),
+                        user["recovery_key_hash"],
+                    )
+                    used_key = verified
+                elif security_answer and security_answer.strip() and user["security_answer_hash"]:
+                    verified, _ = verify_password(
+                        _normalize_security_answer(security_answer),
+                        user["security_answer_hash"],
+                    )
+
+                if not verified:
+                    self._record_failed_attempt(conn, user, now, now_iso)
+                    auth_error = AuthenticationError(
+                        "Invalid recovery key or security answer.",
+                        code="invalid_recovery_credentials",
+                    )
+                else:
+                    next_recovery_hash = user["recovery_key_hash"]
+                    if used_key:
+                        rotated_key = generate_recovery_key()
+                        next_recovery_hash = hash_recovery_secret(rotated_key)
+
+                    conn.execute(
+                        """
+                        UPDATE users
+                        SET password_hash = ?, recovery_key_hash = ?,
+                            failed_attempts = 0, locked_until_utc = NULL,
+                            last_login_at_utc = ?, updated_at = ?
+                        WHERE id = ?;
+                        """,
+                        (new_pw_hash, next_recovery_hash, now_iso, now_iso, user["id"]),
+                    )
+                    conn.execute(
+                        "UPDATE sessions SET revoked_at = ? WHERE user_id = ? AND revoked_at IS NULL;",
+                        (now_iso, user["id"]),
+                    )
+                    session_obj, raw_token = self._create_session_row(
+                        conn,
+                        user_id=user["id"],
+                        username=user["username"],
+                        display_name=user["display_name"],
+                        user_agent=user_agent,
+                        ip_address=ip_address,
+                    )
+
+        if auth_error is not None:
+            raise auth_error
+        assert session_obj is not None
+        return session_obj, raw_token, rotated_key
 
     @staticmethod
     def assert_csrf(session: AuthenticatedSession, provided_token: str | None) -> None:

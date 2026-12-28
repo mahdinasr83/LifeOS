@@ -4,6 +4,14 @@ All notable changes to **LifeOS** will be documented in this file.
 
 The format is based on Semantic Versioning (`MAJOR.MINOR.PATCH`).
 
+## [1.1.0] - 2026-12-28 (UX/UI Polish, Offline Vazir Font, Smart Deadline Picker & Account Recovery)
+### Added
+- Secure Argon2id password recovery (`0003_auth_recovery.sql`, `GET /api/auth/recovery-info`, `POST /api/auth/recover`, `POST /api/auth/recovery-key/regenerate`, `PUT /api/auth/security-question`) with one-time Recovery Key rotation and personal Security Question support, accessible cleanly from Login, Lock, and Settings/Sidebar.
+- Bundled offline Vazir Persian typography (`Vazir-Regular.ttf`, `Vazir-Bold.ttf`) loaded via `@font-face` and cached by the PWA Service Worker (`lifeos-shell-v1.1.0`).
+- Interactive bilingual Jalali/Gregorian Smart Deadline Picker (`frontend/js/components/deadline_picker.js`) with 1-click presets (`امروز ۱۸:۰۰`, `فردا ۱۸:۰۰`, `+3 Days`, `No Deadline`) and full Task Details inline editing.
+- Task-first redesigned Dashboard featuring an SVG completion ring donut chart, KPI icon tiles, 2-column priority task focus workspace, inline category-time bars, and quick deadline chips.
+- Global click-outside & Escape key dismissal (`bindOutsideDismiss`) for Notifications bell dropdown and Floating AI Assistant drawer.
+
 ## [1.0.0] - 2026-12-28 (Sprint 10: AI Assistant, Privacy Controls, NLP Parser & Multi-Provider Adapter)
 ### Added
 - Provider-agnostic AI backend (`backend/modules/ai/`) supporting `openai`, `anthropic`, `gemini`, `ollama` (local), custom OpenAI-compatible HTTPS endpoints, and resilient local offline fallback (`POST /api/ai/chat`, `/api/ai/preview`, `/api/ai/parse-nl`, `/api/ai/suggestions`, `/api/ai/profile`, `/api/ai/history`, `/api/ai/config`, `/api/ai/api-key`).

@@ -38,7 +38,21 @@ export default {
     createAccountBtn: "ایجاد حساب و شروع",
     loginBtn: "ورود",
     unlockBtn: "بازگشایی نشست",
-    logoutInstead: "خروج از حساب"
+    logoutInstead: "خروج از حساب",
+    forgotPasswordBtn: "رمز عبور را فراموش کرده‌ام",
+    backToLoginBtn: "بازگشت به ورود",
+    recoveryTitle: "بازیابی امن رمز عبور",
+    recoverySubtitle: "با کد بازیابی شخصی یا پاسخ پرسش امنیتی خود رمز جدید تنظیم کنید.",
+    recoveryKeyLabel: "کد بازیابی اضطراری (LIFEOS-...)",
+    securityQuestionLabel: "پرسش امنیتی شخصی (اختیاری)",
+    securityAnswerLabel: "پاسخ پرسش امنیتی",
+    recoverMethodKey: "استفاده از کد بازیابی",
+    recoverMethodQuestion: "استفاده از پرسش امنیتی",
+    recoverResetBtn: "تنظیم رمز جدید و ورود",
+    recoverySavedBanner: "حساب شما ایجاد شد! این کد بازیابی اضطراری را در جای امن نگهداری کنید (فقط یک‌بار نمایش داده می‌شود):",
+    copyKeyBtn: "کپی کد",
+    downloadKeyBtn: "دانلود فایل متنی",
+    continueAppBtn: "ورود به داشبورد"
   },
   dashboard: {
     welcome: "خوش آمدید",
@@ -74,9 +88,27 @@ export default {
       ai_suggestions: "پیشنهادهای AI"
     },
     emptyItem: "موردی وجود ندارد.",
-    openAiBtn: "باز کردن دستیار هوشمند",
+    openAiBtn: "دستیار هوشمند",
     completedToday: "تکمیل امروز",
-    loggedToday: "زمان ثبت‌شده امروز"
+    loggedToday: "زمان ثبت‌شده امروز",
+    focusHeroTitle: "اولویت امروز: وظایف و زمان‌بندی",
+    completionRingLabel: "نرخ تکمیل امروز",
+    remainingTasks: "باقیمانده",
+    viewAllTasks: "همه تسک‌ها",
+    analyticsSnapshot: "تصویر عملکرد هفته و دسته‌ها",
+    chartTasksStatus: "توزیع وضعیت تسک‌های امروز",
+    chartWeeklyCategory: "ساعات صرف‌شده به تفکیک دسته",
+    moreCardsToggle: "ابزارها و ویجت‌های بیشتر",
+    urgentBadge: "نیازمند توجه فوری"
+  },
+  deadlinePicker: {
+    todayEvening: "امروز ۱۸:۰۰",
+    tomorrowEvening: "فردا ۱۸:۰۰",
+    inThreeDays: "۳ روز دیگر",
+    nextWeek: "هفته آینده",
+    none: "بدون ددلاین",
+    selectedPrefix: "موعد",
+    emptyHint: "بدون موعد نهایی (می‌توانید از دکمه‌های بالا یا تقویم شمسی انتخاب کنید)"
   },
   analytics: {
     title: "گزارش‌ها، تحلیل عملکرد و مرور هفتگی",
@@ -173,6 +205,13 @@ export default {
       changePasswordTitle: "تغییر رمز عبور",
       changePasswordBtn: "به‌روزرسانی رمز عبور",
       passwordUpdatedToast: "رمز عبور با موفقیت تغییر یافت.",
+      recoverySectionTitle: "بازیابی امن حساب (در صورت فراموشی رمز)",
+      recoveryKeyStatusActive: "کد بازیابی اضطراری فعال است",
+      recoveryKeyStatusNone: "کد بازیابی هنوز صادر نشده — همین الان بسازید",
+      regenerateKeyBtn: "ساخت / بازتولید کد بازیابی",
+      questionSetupTitle: "تنظیم پرسش امنیتی ساده",
+      saveQuestionBtn: "ذخیره پرسش و پاسخ امنیتی",
+      questionSavedToast: "پرسش امنیتی با موفقیت ذخیره شد.",
       sessionsTitle: "نشست‌های فعال",
       currentBadge: "نشست فعلی",
       lockedBadge: "قفل‌شده",
@@ -291,7 +330,9 @@ export default {
       saveRecurrence: "ذخیره تکرار",
       skipOccurrence: "رد کردن نوبت فعلی",
       clearRecurrence: "حذف تکرار",
-      addCategory: "افزودن دسته"
+      addCategory: "افزودن دسته",
+      saveChanges: "ذخیره تغییرات و ددلاین",
+      optionalScheduleToggle: "بازه زمان‌بندی تقویم (اختیاری)"
     },
     badges: {
       overdue: "عقب‌افتاده",
@@ -302,6 +343,7 @@ export default {
       recurring: "تکرارشونده"
     },
     panels: {
+      editTask: "ویرایش مشخصات و ددلاین",
       subtasks: "زیرتسک‌ها",
       dependencies: "وابستگی‌ها (پیش‌نیازها)",
       reminders: "یادآوری‌ها",

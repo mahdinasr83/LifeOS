@@ -53,13 +53,33 @@ export function renderSidebar(state, actions) {
       el("img", { src: "/assets/icons/lifeos.svg", alt: "LifeOS" }),
       el("div", {}, [
         el("div", { className: "sidebar-brand-title", text: t(lang, "appName") }),
-        el("div", { className: "sidebar-brand-sub", text: state.auth.display_name || state.auth.username || "" }),
+        el("div", { className: "sidebar-brand-sub", text: t(lang, "appTagline") }),
       ]),
     ]),
     el("nav", { className: "sidebar-nav" }, navButtons),
     el("div", { className: "sidebar-footer" }, [
-      el("button", { type: "button", className: "btn btn-sm", onClick: actions.lock }, t(lang, "topbar.lock")),
-      el("button", { type: "button", className: "btn btn-sm btn-danger", onClick: actions.logout }, t(lang, "topbar.logout")),
+      el(
+        "button",
+        {
+          type: "button",
+          className: "sidebar-user-btn",
+          onClick: () => {
+            state.scrollToAccount = true;
+            actions.navigate("settings");
+          },
+        },
+        [
+          svgIcon(["M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2", "M12 7a4 4 0 1 0 0-8 4 4 0 0 0 0 8z"], 18),
+          el("div", { style: "min-width:0;" }, [
+            el("div", { style: "font-weight:700; font-size:0.86rem;", text: state.auth.display_name || state.auth.username || "" }),
+            el("div", { className: "muted", style: "font-size:0.74rem;", text: t(lang, "settings.security.changePasswordTitle") }),
+          ]),
+        ]
+      ),
+      el("div", { className: "row-wrap" }, [
+        el("button", { type: "button", className: "btn btn-sm", style: "flex:1;", onClick: actions.lock }, t(lang, "topbar.lock")),
+        el("button", { type: "button", className: "btn btn-sm btn-danger", style: "flex:1;", onClick: actions.logout }, t(lang, "topbar.logout")),
+      ]),
     ]),
   ]);
 }

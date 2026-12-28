@@ -1,4 +1,5 @@
 import { apiRequest } from "../api.js";
+import { createSmartDeadlinePicker } from "../components/deadline_picker.js";
 import { showToast } from "../components/toast.js";
 import { t } from "../i18n/index.js";
 import { clear, el } from "../utils/dom.js";
@@ -202,11 +203,17 @@ function renderNewTaskForm(lang, state, refreshData) {
     [["", "—"], ["low", "Low"], ["medium", "Medium"], ["high", "High"]],
     ""
   );
-  const estInput = el("input", { className: "input", type: "number", min: "1", max: "10080" });
+  const estInput = el("input", { className: "input", type: "number", min: "1", max: "10080", placeholder: "30" });
+  const deadlinePicker = createSmartDeadlinePicker({ uiState: state.ui });
   const plannedStartInput = el("input", { className: "input", type: "datetime-local" });
   const plannedEndInput = el("input", { className: "input", type: "datetime-local" });
-  const deadlineInput = el("input", { className: "input", type: "datetime-local" });
   const tagsInput = el("input", { className: "input", type: "text", placeholder: "work, focus" });
+
+  let showSchedWindow = false;
+  const schedGrid = el("div", { className: "form-grid", style: "display:none;" }, [
+    field(t(lang, "tasks.fields.plannedStart"), plannedStartInput),
+    field(t(lang, "tasks.fields.plannedEnd"), plannedEndInput),
+  ]);
 
   return el("section", { className: "card" }, [
     el(
@@ -232,7 +239,7 @@ function renderNewTaskForm(lang, state, refreshData) {
                 estimated_minutes: estInput.value ? Number(estInput.value) : null,
                 planned_start_utc: localInputToUtcIso(plannedStartInput.value),
                 planned_end_utc: localInputToUtcIso(plannedEndInput.value),
-                deadline_utc: localInputToUtcIso(deadlineInput.value),
+                deadline_utc: deadlinePicker.getUtcIso(),
                 tag_names: tagList,
               },
             });
@@ -250,12 +257,22 @@ function renderNewTaskForm(lang, state, refreshData) {
           field(t(lang, "tasks.fields.category"), catSelect),
           field(t(lang, "tasks.fields.priority"), prioritySelect),
           field(t(lang, "tasks.fields.estimatedMinutes"), estInput),
-          field(t(lang, "tasks.fields.plannedStart"), plannedStartInput),
-          field(t(lang, "tasks.fields.plannedEnd"), plannedEndInput),
-          field(t(lang, "tasks.fields.deadline"), deadlineInput),
           field(t(lang, "tasks.fields.energyLevel"), energySelect),
           field(t(lang, "tasks.fields.tags"), tagsInput),
         ]),
+        field(t(lang, "tasks.fields.deadline"), deadlinePicker.el),
+        el("div", {}, [
+          el("button", {
+            type: "button",
+            className: "btn btn-sm",
+            text: `+ ${t(lang, "tasks.actions.optionalScheduleToggle")}`,
+            onClick: () => {
+              showSchedWindow = !showSchedWindow;
+              schedGrid.style.display = showSchedWindow ? "grid" : "none";
+            },
+          }),
+        ]),
+        schedGrid,
         field(t(lang, "tasks.fields.description"), descInput),
         el("div", { className: "row-wrap" }, [
           el("button", { type: "submit", className: "btn btn-primary", text: t(lang, "tasks.actions.create") }),
@@ -488,6 +505,63 @@ function renderTaskCard(task, state, refreshData) {
 function renderTaskDetails(task, state, refreshData) {
   const lang = state.ui.language;
 
+  // 0. Core Edit & Smart Jalali/Gregorian Deadline Editor
+  const editTitleIn = el("input", { className: "input", type: "text", value: task.title, required: true });
+  const editCatSel = selectFromList(
+    [["", "—"], ...localState.categories.map((c) => [c.id, lang === "en" && c.name_en ? c.name_en : c.name])],
+    task.category_id || ""
+  );
+  const editPrioSel = selectFromList(
+    ["low", "medium", "high", "urgent"].map((p) => [p, t(lang, `tasks.priority.${p}`)]),
+    task.priority
+  );
+  const editEstIn = el("input", {
+    className: "input",
+    type: "number",
+    min: "1",
+    max: "10080",
+    value: task.estimated_minutes ? String(task.estimated_minutes) : "",
+  });
+  const editDeadlinePicker = createSmartDeadlinePicker({
+    initialUtc: task.deadline_utc || null,
+    uiState: state.ui,
+  });
+  const editPanel = el("div", { className: "subpanel", style: "grid-column:1 / -1;" }, [
+    el("h4", { className: "subpanel-title", text: t(lang, "tasks.panels.editTask") }),
+    el("div", { className: "form-grid" }, [
+      field(t(lang, "tasks.fields.title"), editTitleIn),
+      field(t(lang, "tasks.fields.category"), editCatSel),
+      field(t(lang, "tasks.fields.priority"), editPrioSel),
+      field(t(lang, "tasks.fields.estimatedMinutes"), editEstIn),
+    ]),
+    field(t(lang, "tasks.fields.deadline"), editDeadlinePicker.el),
+    el("div", { className: "row-wrap", style: "margin-top:0.4rem;" }, [
+      el("button", {
+        type: "button",
+        className: "btn btn-sm btn-primary",
+        text: t(lang, "tasks.actions.saveChanges"),
+        onClick: async () => {
+          try {
+            await apiRequest(`/api/tasks/${task.id}`, {
+              method: "PATCH",
+              body: {
+                title: editTitleIn.value,
+                category_id: editCatSel.value || null,
+                priority: editPrioSel.value,
+                estimated_minutes: editEstIn.value ? Number(editEstIn.value) : null,
+                deadline_utc: editDeadlinePicker.getUtcIso(),
+              },
+            });
+            showToast(t(lang, "settings.savedToast"), "success");
+            await refreshData();
+          } catch (err) {
+            showToast(err.message, "error");
+          }
+        },
+      }),
+    ]),
+  ]);
+
   // 1. Subtasks subpanel
   const subInput = el("input", { className: "input", type: "text", placeholder: t(lang, "tasks.actions.addSubtask") });
   const subPanel = el("div", { className: "subpanel" }, [
@@ -719,6 +793,7 @@ function renderTaskDetails(task, state, refreshData) {
   ]);
 
   return el("div", { className: "task-details-panel" }, [
+    editPanel,
     subPanel,
     depPanel,
     remPanel,

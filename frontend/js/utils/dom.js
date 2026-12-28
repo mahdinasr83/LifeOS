@@ -54,3 +54,34 @@ export function svgIcon(paths, size = 18) {
   }
   return svg;
 }
+
+const outsideDismissRegistry = new Map();
+
+/**
+ * Close floating popups cleanly when clicking outside `targetEl` or pressing Escape.
+ * Replaces prior listeners keyed by `key` so re-renders never stack handlers.
+ */
+export function bindOutsideDismiss(key, targetEl, isOpenFn, onClose) {
+  const prev = outsideDismissRegistry.get(key);
+  if (prev) {
+    document.removeEventListener("pointerdown", prev.onPointerDown, true);
+    document.removeEventListener("keydown", prev.onKeyDown);
+  }
+
+  const onPointerDown = (ev) => {
+    if (!isOpenFn() || !targetEl.isConnected) return;
+    const path = typeof ev.composedPath === "function" ? ev.composedPath() : [];
+    if (!path.includes(targetEl) && !targetEl.contains(ev.target)) {
+      onClose();
+    }
+  };
+  const onKeyDown = (ev) => {
+    if (ev.key === "Escape" && isOpenFn() && targetEl.isConnected) {
+      onClose();
+    }
+  };
+
+  document.addEventListener("pointerdown", onPointerDown, true);
+  document.addEventListener("keydown", onKeyDown);
+  outsideDismissRegistry.set(key, { onPointerDown, onKeyDown });
+}

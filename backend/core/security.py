@@ -38,6 +38,13 @@ def hash_password(plain_password: str) -> str:
     return _PASSWORD_HASHER.hash(plain_password)
 
 
+def hash_recovery_secret(secret_text: str) -> str:
+    """Hash a recovery key or security answer using Argon2id (allows shorter user answers)."""
+    if not secret_text or len(secret_text.strip()) < 2:
+        raise ValidationError("Recovery secret cannot be empty.", code="empty_recovery_secret")
+    return _PASSWORD_HASHER.hash(secret_text)
+
+
 def verify_password(plain_password: str, stored_hash: str) -> tuple[bool, bool]:
     """Verify a password against an Argon2id hash. Returns (is_valid, needs_rehash)."""
     if not plain_password or not stored_hash:
