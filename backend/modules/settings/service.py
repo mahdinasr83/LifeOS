@@ -23,6 +23,7 @@ SECTION_MODELS = (
     "reports",
     "security",
     "backup",
+    "ai",
 )
 
 
@@ -87,6 +88,11 @@ class SettingsService:
                     validated_menu = MenuUpdateRequest(menu_items=section_patch["menu_items"])
                     section_patch = dict(section_patch)
                     section_patch["menu_items"] = [m.model_dump() for m in validated_menu.menu_items]
+                elif section == "ai" and isinstance(section_patch.get("data_scopes"), dict):
+                    merged_scopes = dict(section_current.get("data_scopes") or {})
+                    merged_scopes.update(section_patch["data_scopes"])
+                    section_patch = dict(section_patch)
+                    section_patch["data_scopes"] = merged_scopes
                 section_current.update(section_patch)
             merged[section] = section_current
 

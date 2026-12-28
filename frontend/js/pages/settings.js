@@ -361,6 +361,69 @@ export function renderSettingsPage(state, actions) {
   }
   loadCompanionAndNotifs();
 
+  // AI settings summary & encrypted key control
+  const aiHost = el("div", { className: "stack-sm" }, el("span", { className: "muted", text: t(lang, "loading") }));
+  async function loadAiConfig() {
+    try {
+      const cfg = await apiRequest("/api/ai/config");
+      clear(aiHost);
+      const enChk = el("input", { type: "checkbox", checked: Boolean(cfg.enabled) });
+      const provSel = selectEl(
+        [
+          ["none", "None (Offline)"],
+          ["openai", "OpenAI"],
+          ["anthropic", "Anthropic Claude"],
+          ["gemini", "Google Gemini"],
+          ["ollama", "Ollama (Local)"],
+          ["custom", "Custom OpenAI-Compatible"],
+        ],
+        cfg.provider || "none"
+      );
+      const modIn = el("input", { className: "input", type: "text", value: cfg.model || "" });
+      const keyIn = el("input", { className: "input", type: "password", placeholder: cfg.api_key_masked || t(lang, "ai.apiKeyPlaceholder") });
+      aiHost.appendChild(checkboxField(t(lang, "ai.enabledLabel"), enChk));
+      aiHost.appendChild(
+        el("div", { className: "form-grid" }, [
+          field(t(lang, "ai.providerLabel"), provSel),
+          field(t(lang, "ai.modelLabel"), modIn),
+        ])
+      );
+      aiHost.appendChild(
+        el("div", { className: "row-wrap" }, [
+          el("button", {
+            type: "button",
+            className: "btn btn-primary btn-sm",
+            text: t(lang, "ai.saveConfigBtn"),
+            onClick: async () => {
+              await apiRequest("/api/ai/config", {
+                method: "PUT",
+                body: { enabled: enChk.checked, provider: provSel.value, model: modIn.value.trim() },
+              });
+              await loadAiConfig();
+            },
+          }),
+          el("div", { style: "flex:1; min-width:180px;" }, keyIn),
+          el("button", {
+            type: "button",
+            className: "btn btn-sm",
+            text: t(lang, "ai.saveKeyBtn"),
+            onClick: async () => {
+              if (!keyIn.value.trim()) return;
+              await apiRequest("/api/ai/api-key", { method: "PUT", body: { api_key: keyIn.value.trim() } });
+              keyIn.value = "";
+              showToast(t(lang, "ai.keySaved"), "success");
+              await loadAiConfig();
+            },
+          }),
+        ])
+      );
+    } catch (err) {
+      clear(aiHost);
+      aiHost.appendChild(el("div", { className: "alert-error", text: err.message }));
+    }
+  }
+  loadAiConfig();
+
   // Backup & Restore panel
   const backupHost = el("div", { className: "stack-sm" }, el("span", { className: "muted", text: t(lang, "loading") }));
   async function loadBackups() {
@@ -506,6 +569,19 @@ export function renderSettingsPage(state, actions) {
     el("section", { className: "card stack-md" }, [
       el("h2", { className: "card-title", text: t(lang, "notifications.companionTitle") }),
       companionHost,
+    ]),
+    el("section", { className: "card stack-md" }, [
+      el("div", { className: "card-header" }, [
+        el("h2", { className: "card-title", text: t(lang, "ai.configTitle") }),
+        el("button", {
+          type: "button",
+          className: "btn btn-sm",
+          text: t(lang, "ai.openFullPage"),
+          onClick: () => actions.navigate("ai"),
+        }),
+      ]),
+      el("p", { className: "muted", style: "margin:0;", text: t(lang, "ai.settingsSummaryHint") }),
+      aiHost,
     ]),
     el("section", { className: "card stack-md" }, [
       el("h2", { className: "card-title", text: t(lang, "backup.title") }),

@@ -1,4 +1,4 @@
-const CACHE_NAME = "lifeos-shell-v0.9.0";
+const CACHE_NAME = "lifeos-shell-v1.0.0";
 const SHELL_ASSETS = [
   "/",
   "/manifest.json",
@@ -17,6 +17,7 @@ const SHELL_ASSETS = [
   "/js/components/toast.js",
   "/js/components/sidebar.js",
   "/js/components/notifications.js",
+  "/js/components/ai_drawer.js",
   "/js/pages/auth.js",
   "/js/pages/dashboard.js",
   "/js/pages/calendar.js",
@@ -27,6 +28,7 @@ const SHELL_ASSETS = [
   "/js/pages/notes.js",
   "/js/pages/inbox.js",
   "/js/pages/analytics.js",
+  "/js/pages/ai.js",
   "/js/pages/settings.js",
   "/js/pages/placeholder.js"
 ];

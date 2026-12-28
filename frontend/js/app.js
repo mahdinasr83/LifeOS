@@ -1,8 +1,10 @@
 import { apiRequest, setAuthInvalidHandler } from "./api.js";
+import { renderAiFloatingDrawer } from "./components/ai_drawer.js";
 import { refreshNotifications, renderNotificationBell } from "./components/notifications.js";
 import { renderSidebar } from "./components/sidebar.js";
 import { showToast } from "./components/toast.js";
 import { t } from "./i18n/index.js";
+import { renderAiPage } from "./pages/ai.js";
 import { renderAnalyticsPage } from "./pages/analytics.js";
 import { renderAuthPage } from "./pages/auth.js";
 import { renderCalendarPage } from "./pages/calendar.js";
@@ -191,6 +193,9 @@ function renderPageContent() {
   if (state.currentPage === "analytics") {
     return renderAnalyticsPage(state);
   }
+  if (state.currentPage === "ai") {
+    return renderAiPage(state);
+  }
   if (state.currentPage === "settings") {
     return renderSettingsPage(state, actions);
   }
@@ -219,6 +224,7 @@ function render() {
       renderTopbar(),
       el("main", { className: "page-content" }, renderPageContent()),
     ]),
+    renderAiFloatingDrawer(state, actions),
   ]);
   rootEl.appendChild(shell);
 }

@@ -8,6 +8,7 @@ from typing import Literal
 from pydantic import BaseModel, Field, field_validator
 
 from backend.core.timezone import LIFEOS_WEEK_ORDER, resolve_timezone
+from backend.modules.ai.schemas import AIDataScopes, AIProviderType
 
 HEX_COLOR_RE = re.compile(r"^#[0-9a-fA-F]{6}$")
 
@@ -95,6 +96,16 @@ class BackupSettings(BaseModel):
     keep_versions: int = Field(default=10, ge=1, le=100)
 
 
+class AISettings(BaseModel):
+    enabled: bool = False
+    provider: AIProviderType = "none"
+    model: str = ""
+    base_url: str = ""
+    daily_request_limit: int = Field(default=50, ge=1, le=5000)
+    monthly_budget_usd: float = Field(default=10.0, ge=0.0, le=10000.0)
+    data_scopes: AIDataScopes = Field(default_factory=AIDataScopes)
+
+
 class SettingsPayload(BaseModel):
     general: GeneralSettings
     appearance: AppearanceSettings
@@ -103,6 +114,7 @@ class SettingsPayload(BaseModel):
     reports: ReportSettings
     security: SecuritySettings
     backup: BackupSettings
+    ai: AISettings = Field(default_factory=AISettings)
 
 
 class SettingsPatchRequest(BaseModel):
@@ -113,6 +125,7 @@ class SettingsPatchRequest(BaseModel):
     reports: dict | None = None
     security: dict | None = None
     backup: dict | None = None
+    ai: dict | None = None
 
 
 class MenuUpdateRequest(BaseModel):

@@ -4,6 +4,19 @@ All notable changes to **LifeOS** will be documented in this file.
 
 The format is based on Semantic Versioning (`MAJOR.MINOR.PATCH`).
 
+## [1.0.0] - 2026-12-28 (Sprint 10: AI Assistant, Privacy Controls, NLP Parser & Multi-Provider Adapter)
+### Added
+- Provider-agnostic AI backend (`backend/modules/ai/`) supporting `openai`, `anthropic`, `gemini`, `ollama` (local), custom OpenAI-compatible HTTPS endpoints, and resilient local offline fallback (`POST /api/ai/chat`, `/api/ai/preview`, `/api/ai/parse-nl`, `/api/ai/suggestions`, `/api/ai/profile`, `/api/ai/history`, `/api/ai/config`, `/api/ai/api-key`).
+- Windows DPAPI encrypted API key management (`SecretVault`) keeping secrets strictly out of frontend JavaScript, SQLite tables, and settings JSON.
+- Privacy-preserving minimal context builder enforcing `ai_profiles.allowed_categories`, granular `data_scopes` toggles, and explicit outbound payload preview (`POST /api/ai/preview`).
+- Bilingual FA/EN natural-language parser & task breakdown suggestions routed through confirmation-gated `ai_suggestions` (`Approve & Apply` / `Reject`).
+- Daily request quota & monthly estimated USD budget enforcement with full request telemetry.
+- Dedicated bilingual AI Assistant page (`frontend/js/pages/ai.js`), persistent floating AI drawer across all pages (`frontend/js/components/ai_drawer.js`), inline Dashboard suggestion approvals, and AI configuration card inside Settings.
+- Unit and integration tests covering multi-provider transports, base URL HTTPS security, privacy category filtering, offline resilience, quota enforcement, DPAPI masking, and confirmation gating.
+
+### Changed
+- Bumped application version to `1.0.0` across `backend/version.py`, `pyproject.toml`, and `frontend/sw.js` (`lifeos-shell-v1.0.0`).
+
 ## [0.9.0] - 2026-12-28 (Sprint 9: MVP Integration, E2E Acceptance, Diagnostics, Demo Seeder & Windows Packaging)
 ### Added
 - Authenticated system diagnostics endpoint (`GET /api/system/diagnostics`) reporting runtime version, database schema version, database size, demo mode state, and entity counts.

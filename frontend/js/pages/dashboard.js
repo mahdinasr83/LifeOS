@@ -410,7 +410,39 @@ function renderWidget(widgetId, data, state, actions, refresh) {
       : el(
           "div",
           { className: "stack-sm" },
-          data.ai_suggestions.map((s) => el("div", { className: "session-row", text: s.title }))
+          data.ai_suggestions.map((s) =>
+            el("div", { className: "session-row" }, [
+              el("span", { text: s.title }),
+              el("div", { className: "row-wrap" }, [
+                el("button", {
+                  type: "button",
+                  className: "btn btn-sm btn-primary",
+                  text: "✓",
+                  onClick: async () => {
+                    try {
+                      await apiRequest(`/api/ai/suggestions/${s.id}/approve`, { method: "POST" });
+                      await refresh();
+                    } catch (err) {
+                      showToast(err.message, "error");
+                    }
+                  },
+                }),
+                el("button", {
+                  type: "button",
+                  className: "btn btn-sm",
+                  text: "✕",
+                  onClick: async () => {
+                    try {
+                      await apiRequest(`/api/ai/suggestions/${s.id}/reject`, { method: "POST" });
+                      await refresh();
+                    } catch (err) {
+                      showToast(err.message, "error");
+                    }
+                  },
+                }),
+              ]),
+            ])
+          )
         ),
   ]);
 }

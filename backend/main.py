@@ -14,6 +14,7 @@ from backend.core.database import DatabaseManager
 from backend.core.exceptions import register_exception_handlers
 from backend.core.migrations import apply_migrations
 from backend.core.security import SecretVault
+from backend.modules.ai.router import router as ai_router
 from backend.modules.analytics.router import (
     achievements_router,
     reports_router,
@@ -90,6 +91,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     app.include_router(weekly_reviews_router)
     app.include_router(achievements_router)
     app.include_router(backup_router)
+    app.include_router(ai_router)
 
     frontend_dir = Path(resolved_settings.frontend_dir)
     if frontend_dir.exists():
