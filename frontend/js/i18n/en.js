@@ -255,6 +255,92 @@ export default {
       categoryDeleted: "Category deleted."
     }
   },
+  goals: {
+    title: "Goals (Short, Mid & Long-Term)",
+    newBtn: "+ New Goal",
+    allHorizons: "All horizons",
+    noItems: "No goals found.",
+    horizon: {
+      short_term: "Short-term",
+      mid_term: "Mid-term",
+      long_term: "Long-term"
+    },
+    status: {
+      active: "Active",
+      paused: "Paused",
+      completed: "Completed",
+      archived: "Archived"
+    },
+    fields: {
+      title: "Goal title",
+      description: "Description",
+      horizon: "Horizon",
+      category: "Category",
+      parentGoal: "Parent goal (optional)",
+      deadline: "Deadline",
+      importance: "Importance (1–5)",
+      manualProgress: "Manual progress (%)",
+      wManual: "Manual weight",
+      wTasks: "Tasks weight",
+      wMilestones: "Milestones weight"
+    },
+    labels: {
+      milestones: "Milestones",
+      linkedTasks: "Linked Tasks",
+      linkedProjects: "Linked Projects",
+      subGoals: "Sub-goals",
+      addMilestone: "Add milestone",
+      milestoneWeight: "Weight",
+      saveManual: "Update Manual %",
+      create: "Create Goal",
+      delete: "Delete"
+    },
+    messages: {
+      created: "Goal created.",
+      updated: "Goal progress updated.",
+      deleted: "Goal deleted."
+    }
+  },
+  projects: {
+    title: "Projects (Simple & Advanced)",
+    newSimpleBtn: "+ Simple Project",
+    newAdvancedBtn: "+ Advanced Project",
+    allModes: "All modes",
+    noItems: "No projects found.",
+    mode: {
+      simple: "Simple",
+      advanced: "Advanced"
+    },
+    status: {
+      planning: "Planning",
+      active: "Active",
+      on_hold: "On Hold",
+      completed: "Completed",
+      archived: "Archived"
+    },
+    fields: {
+      name: "Project name",
+      description: "Description",
+      category: "Category",
+      goal: "Linked goal",
+      priority: "Priority",
+      status: "Status",
+      startDate: "Start date",
+      endDate: "End date"
+    },
+    labels: {
+      milestones: "Milestones",
+      linkedTasks: "Linked Tasks",
+      addMilestone: "Add milestone",
+      quickTask: "Add task to project",
+      create: "Create Project",
+      delete: "Delete"
+    },
+    messages: {
+      created: "Project created.",
+      deleted: "Project deleted."
+    }
+  },
   placeholder: {
     inDevelopment: "Scheduled for an Upcoming Sprint",
     description: "Database tables and navigation routing for this module are ready; full interactive functionality will be built in Sprints 3–10."

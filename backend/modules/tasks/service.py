@@ -8,6 +8,10 @@ from typing import Any
 
 from backend.core.database import DatabaseManager, new_id, utc_now, utc_now_iso
 from backend.core.exceptions import ConflictError, NotFoundError, ValidationError
+from backend.core.progress import (
+    recalculate_goal_progress_in_tx,
+    recalculate_project_progress_in_tx,
+)
 from backend.core.timezone import format_utc_iso, parse_utc_iso
 from backend.modules.tasks.recurrence import (
     compute_next_occurrence,
@@ -244,6 +248,9 @@ class TaskService:
                     now_iso=now_iso,
                 )
 
+            recalculate_goal_progress_in_tx(conn, payload.goal_id, now_iso)
+            recalculate_project_progress_in_tx(conn, payload.project_id, now_iso)
+
             row = conn.execute("SELECT * FROM tasks WHERE id = ?;", (task_id,)).fetchone()
             return hydrate_tasks(conn, [row])[0]
 
@@ -373,13 +380,23 @@ class TaskService:
             if updated["status"] == "completed" and existing["status"] != "completed":
                 self._advance_recurrence_on_completion_in_tx(conn, task_id, now_iso)
 
+            for gid in {existing["goal_id"], updated["goal_id"]}:
+                recalculate_goal_progress_in_tx(conn, gid, now_iso)
+            for pid in {existing["project_id"], updated["project_id"]}:
+                recalculate_project_progress_in_tx(conn, pid, now_iso)
+
             row = conn.execute("SELECT * FROM tasks WHERE id = ?;", (task_id,)).fetchone()
             return hydrate_tasks(conn, [row])[0]
 
     def delete_task(self, task_id: str) -> None:
+        now_iso = utc_now_iso()
         with self.db.transaction() as conn:
-            self._get_task_row_or_404(conn, task_id)
+            row = self._get_task_row_or_404(conn, task_id)
+            goal_id = row["goal_id"]
+            project_id = row["project_id"]
             conn.execute("DELETE FROM tasks WHERE id = ?;", (task_id,))
+            recalculate_goal_progress_in_tx(conn, goal_id, now_iso)
+            recalculate_project_progress_in_tx(conn, project_id, now_iso)
 
     # --- Subtasks ---
     def list_subtasks(self, task_id: str) -> list[dict[str, Any]]:

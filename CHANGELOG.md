@@ -4,6 +4,13 @@ All notable changes to **LifeOS** will be documented in this file.
 
 The format is based on Semantic Versioning (`MAJOR.MINOR.PATCH`).
 
+## [0.5.0] - 2026-12-28 (Sprint 5: Goals, Milestones & Simple/Advanced Projects)
+### Added
+- Multi-horizon Goals (`/api/goals`) supporting Short/Mid/Long-term horizons, sub-goals with cycle prevention, weighted milestones, and automatic hybrid progress calculation combining manual %, linked tasks, and weighted milestones.
+- Unified Milestones API (`/api/milestones`) serving both Goal milestones and Project milestones.
+- Projects module (`/api/projects`) supporting Simple and Advanced workflows with automatic progress recalculation synchronized with linked tasks and milestones.
+- Bilingual Goals and Projects frontend pages (`frontend/js/pages/goals.js`, `frontend/js/pages/projects.js`) wired into the main navigation shell.
+
 ## [0.4.0] - 2026-12-28 (Sprint 4: Calendar, Time Blocking, Availability & Deterministic Scheduler)
 ### Added
 - Deterministic Scheduling & Conflict Detection Engine (`backend/core/scheduler_engine.py`), strictly independent of AI, factoring priority, deadline proximity, active goal weight, category `Busy / Reserved / Flexible` availability, task dependencies, and daily energy.

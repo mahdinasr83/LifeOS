@@ -5,7 +5,9 @@ import { t } from "./i18n/index.js";
 import { renderAuthPage } from "./pages/auth.js";
 import { renderCalendarPage } from "./pages/calendar.js";
 import { renderDashboardPage } from "./pages/dashboard.js";
+import { renderGoalsPage } from "./pages/goals.js";
 import { renderPlaceholderPage } from "./pages/placeholder.js";
+import { renderProjectsPage } from "./pages/projects.js";
 import { renderSettingsPage } from "./pages/settings.js";
 import { renderTasksPage } from "./pages/tasks.js";
 import { clear, el } from "./utils/dom.js";
@@ -163,6 +165,12 @@ function renderPageContent() {
   }
   if (state.currentPage === "tasks") {
     return renderTasksPage(state);
+  }
+  if (state.currentPage === "goals") {
+    return renderGoalsPage(state);
+  }
+  if (state.currentPage === "projects") {
+    return renderProjectsPage(state);
   }
   if (state.currentPage === "settings") {
     return renderSettingsPage(state, actions);

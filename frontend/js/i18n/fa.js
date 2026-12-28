@@ -255,6 +255,92 @@ export default {
       categoryDeleted: "دسته حذف شد."
     }
   },
+  goals: {
+    title: "اهداف (کوتاه‌مدت، میان‌مدت و بلندمدت)",
+    newBtn: "+ هدف جدید",
+    allHorizons: "همه افق‌ها",
+    noItems: "هنوز هدفی ثبت نشده است.",
+    horizon: {
+      short_term: "کوتاه‌مدت",
+      mid_term: "میان‌مدت",
+      long_term: "بلندمدت"
+    },
+    status: {
+      active: "فعال",
+      paused: "متوقف",
+      completed: "تکمیل‌شده",
+      archived: "بایگانی"
+    },
+    fields: {
+      title: "عنوان هدف",
+      description: "توضیحات",
+      horizon: "سطح زمانی",
+      category: "دسته‌بندی",
+      parentGoal: "هدف والد (اختیاری)",
+      deadline: "موعد هدف",
+      importance: "وزن اهمیت (۱ تا ۵)",
+      manualProgress: "پیشرفت دستی (٪)",
+      wManual: "وزن پیشرفت دستی",
+      wTasks: "وزن تسک‌ها",
+      wMilestones: "وزن Milestoneها"
+    },
+    labels: {
+      milestones: "نقاط عطف (Milestones)",
+      linkedTasks: "تسک‌های متصل",
+      linkedProjects: "پروژه‌های متصل",
+      subGoals: "زیرهدف‌ها",
+      addMilestone: "افزودن نقطه عطف",
+      milestoneWeight: "وزن",
+      saveManual: "ثبت درصد دستی",
+      create: "ثبت هدف",
+      delete: "حذف"
+    },
+    messages: {
+      created: "هدف با موفقیت ثبت شد.",
+      updated: "پیشرفت هدف به‌روزرسانی شد.",
+      deleted: "هدف حذف شد."
+    }
+  },
+  projects: {
+    title: "مدیریت پروژه‌ها (ساده و پیشرفته)",
+    newSimpleBtn: "+ پروژه ساده",
+    newAdvancedBtn: "+ پروژه پیشرفته",
+    allModes: "همه حالت‌ها",
+    noItems: "هنوز پروژه‌ای ثبت نشده است.",
+    mode: {
+      simple: "ساده",
+      advanced: "پیشرفته"
+    },
+    status: {
+      planning: "برنامه‌ریزی",
+      active: "در حال اجرا",
+      on_hold: "معلق",
+      completed: "تکمیل‌شده",
+      archived: "بایگانی"
+    },
+    fields: {
+      name: "نام پروژه",
+      description: "توضیحات",
+      category: "دسته‌بندی",
+      goal: "هدف مرتبط",
+      priority: "اولویت",
+      status: "وضعیت",
+      startDate: "تاریخ شروع",
+      endDate: "تاریخ پایان"
+    },
+    labels: {
+      milestones: "مراحل پروژه (Milestones)",
+      linkedTasks: "تسک‌های پروژه",
+      addMilestone: "افزودن مرحله",
+      quickTask: "افزودن تسک به پروژه",
+      create: "ثبت پروژه",
+      delete: "حذف"
+    },
+    messages: {
+      created: "پروژه با موفقیت ایجاد شد.",
+      deleted: "پروژه حذف شد."
+    }
+  },
   placeholder: {
     inDevelopment: "این بخش در مراحل بعدی اسپرینت پیاده‌سازی می‌شود",
     description: "زیرساخت دیتابیس و ناوبری این بخش آماده است و منطق کامل آن مطابق برنامه اسپرینت‌های ۳ تا ۱۰ اضافه خواهد شد."
