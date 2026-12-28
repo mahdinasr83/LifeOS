@@ -110,6 +110,67 @@ export default {
       revokedToast: "Session revoked."
     }
   },
+  calendar: {
+    title: "Calendar & Time Planner",
+    views: {
+      day: "Day",
+      week: "Week",
+      month: "Month",
+      agenda: "Agenda"
+    },
+    nav: {
+      prev: "Prev",
+      today: "Today",
+      next: "Next"
+    },
+    actions: {
+      newEvent: "+ Event",
+      availability: "Availability Rules",
+      scheduler: "Scheduling Engine",
+      suggestSchedule: "Suggest Schedule",
+      checkMissed: "Check Missed Tasks",
+      applyApproved: "Approve & Apply",
+      addRule: "Add Weekly Rule",
+      addException: "Add Temporary Exception",
+      createEvent: "Create Event",
+      cancel: "Cancel"
+    },
+    labels: {
+      unscheduledTasks: "Unscheduled Tasks (drag onto a day)",
+      noUnscheduled: "All open tasks are scheduled.",
+      deadlinePrefix: "Due",
+      freePrefix: "Free",
+      dailyEnergy: "Daily Energy Level",
+      energyLow: "Low",
+      energyMedium: "Medium",
+      energyHigh: "High",
+      proposalsTitle: "Schedule Proposals (Requires Confirmation)",
+      skippedTitle: "Skipped Tasks",
+      noProposals: "No proposals currently available.",
+      eventTitle: "Event title",
+      startTime: "Start",
+      endTime: "End",
+      location: "Location",
+      fixedEvent: "Fixed event (blocks scheduler)",
+      weeklyRules: "Weekly Availability Rules",
+      exceptions: "Temporary Exceptions",
+      ruleTitle: "Title",
+      dayOfWeek: "Day of week",
+      availType: "Availability type",
+      ruleKind: "Kind",
+      allowedCategory: "Allowed category (for Reserved)",
+      exceptionDate: "Date (YYYY-MM-DD)",
+      reason: "Reason"
+    },
+    messages: {
+      blockMoved: "Time block moved.",
+      blockResized: "Time block duration updated.",
+      blockCreated: "Task scheduled on calendar.",
+      blockDeleted: "Time block removed.",
+      eventCreated: "Event created.",
+      scheduleApplied: "Approved schedule changes applied."
+    }
+  },
   tasks: {
     title: "Tasks & Categories",
     newTaskBtn: "+ New Task",

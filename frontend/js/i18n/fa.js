@@ -110,6 +110,67 @@ export default {
       revokedToast: "نشست لغو شد."
     }
   },
+  calendar: {
+    title: "تقویم و برنامه‌ریز زمانی",
+    views: {
+      day: "روز",
+      week: "هفته",
+      month: "ماه",
+      agenda: "فهرست"
+    },
+    nav: {
+      prev: "قبلی",
+      today: "امروز",
+      next: "بعدی"
+    },
+    actions: {
+      newEvent: "+ رویداد",
+      availability: "قوانین زمان‌آزاد",
+      scheduler: "موتور زمان‌بندی",
+      suggestSchedule: "پیشنهاد زمان‌بندی هوشمند",
+      checkMissed: "بررسی تسک‌های جاافتاده",
+      applyApproved: "تأیید و اعمال پیشنهادها",
+      addRule: "افزودن قانون هفتگی",
+      addException: "افزودن استثنای موقت",
+      createEvent: "ثبت رویداد",
+      cancel: "انصراف"
+    },
+    labels: {
+      unscheduledTasks: "تسک‌های بدون زمان‌بندی (به روز دلخواه بکشید)",
+      noUnscheduled: "همه تسک‌های باز زمان‌بندی شده‌اند.",
+      deadlinePrefix: "موعد",
+      freePrefix: "آزاد",
+      dailyEnergy: "سطح انرژی روزانه",
+      energyLow: "کم",
+      energyMedium: "متوسط",
+      energyHigh: "زیاد",
+      proposalsTitle: "پیشنهادهای موتور زمان‌بندی (نیازمند تأیید شما)",
+      skippedTitle: "موارد زمان‌بندی‌نشده",
+      noProposals: "پیشنهادی برای نمایش وجود ندارد.",
+      eventTitle: "عنوان رویداد",
+      startTime: "شروع",
+      endTime: "پایان",
+      location: "مکان",
+      fixedEvent: "رویداد ثابت (مسدود در زمان‌بندی)",
+      weeklyRules: "برنامه هفتگی Availability",
+      exceptions: "استثناهای موقت (مرخصی / تعطیل)",
+      ruleTitle: "عنوان",
+      dayOfWeek: "روز هفته",
+      availType: "نوع بازه",
+      ruleKind: "نوع برنامه",
+      allowedCategory: "دسته مجاز (برای Reserved)",
+      exceptionDate: "تاریخ میلادی",
+      reason: "دلیل"
+    },
+    messages: {
+      blockMoved: "بازه زمانی جابه‌جا شد.",
+      blockResized: "مدت زمان بازه تغییر یافت.",
+      blockCreated: "تسک روی تقویم قرار گرفت.",
+      blockDeleted: "بازه زمانی حذف شد.",
+      eventCreated: "رویداد ثبت شد.",
+      scheduleApplied: "تغییرات تأییدشده روی برنامه اعمال شدند."
+    }
+  },
   tasks: {
     title: "مدیریت وظایف و دسته‌بندی‌ها",
     newTaskBtn: "+ تسک جدید",

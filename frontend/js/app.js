@@ -3,6 +3,7 @@ import { renderSidebar } from "./components/sidebar.js";
 import { showToast } from "./components/toast.js";
 import { t } from "./i18n/index.js";
 import { renderAuthPage } from "./pages/auth.js";
+import { renderCalendarPage } from "./pages/calendar.js";
 import { renderDashboardPage } from "./pages/dashboard.js";
 import { renderPlaceholderPage } from "./pages/placeholder.js";
 import { renderSettingsPage } from "./pages/settings.js";
@@ -156,6 +157,9 @@ function renderTopbar() {
 function renderPageContent() {
   if (state.currentPage === "dashboard") {
     return renderDashboardPage(state);
+  }
+  if (state.currentPage === "calendar") {
+    return renderCalendarPage(state);
   }
   if (state.currentPage === "tasks") {
     return renderTasksPage(state);

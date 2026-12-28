@@ -4,6 +4,12 @@ All notable changes to **LifeOS** will be documented in this file.
 
 The format is based on Semantic Versioning (`MAJOR.MINOR.PATCH`).
 
+## [0.4.0] - 2026-12-28 (Sprint 4: Calendar, Time Blocking, Availability & Deterministic Scheduler)
+### Added
+- Deterministic Scheduling & Conflict Detection Engine (`backend/core/scheduler_engine.py`), strictly independent of AI, factoring priority, deadline proximity, active goal weight, category `Busy / Reserved / Flexible` availability, task dependencies, and daily energy.
+- Calendar, Events, Time Blocks, and Availability APIs (`/api/calendar/*`, `/api/time-blocks/*`, `/api/availability/*`) with Saturday-start week views, Jalali/Gregorian month views, independent deadline markers, conflict enforcement, missed-task rescheduling proposals, and confirmation-gated schedule application.
+- Interactive Calendar & Planner UI (`frontend/js/pages/calendar.js`) supporting Day/Week/Month/Agenda views, Jalali/Gregorian switching, drag-and-drop time blocking, duration resizing, availability rules/exceptions management, and approval-gated scheduling.
+
 ## [0.3.0] - 2026-12-28 (Sprint 3: Categories, Tags, Tasks, Subtasks, Dependencies & Recurrence)
 ### Added
 - Full CRUD for life categories (`/api/categories`) and tags (`/api/tags`) supporting custom colors, icons, descriptions, and safe task unlinking on category deletion.
