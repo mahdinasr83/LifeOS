@@ -4,6 +4,17 @@ All notable changes to **LifeOS** will be documented in this file.
 
 The format is based on Semantic Versioning (`MAJOR.MINOR.PATCH`).
 
+## [0.9.0] - 2026-12-28 (Sprint 9: MVP Integration, E2E Acceptance, Diagnostics, Demo Seeder & Windows Packaging)
+### Added
+- Authenticated system diagnostics endpoint (`GET /api/system/diagnostics`) reporting runtime version, database schema version, database size, demo mode state, and entity counts.
+- Isolated Demo Dataset Seeder (`backend/seeds/demo_data.py` + `scripts/seed_demo.py`) guarded by `assert_demo_mode(settings)` so sample data never touches real user databases.
+- Windows shortcut and standalone packaging helper (`scripts/build_windows.ps1` with `-CreateDesktopShortcut` and `-BuildExe`).
+- End-to-End MVP acceptance test suite (`tests/integration/test_mvp_acceptance_e2e.py`) covering restart persistence, offline shell assets, core workflows, scheduler/availability/dependencies, backup/restore integrity, bilingual UI metadata, and unified error handling.
+
+### Changed
+- Bumped application version to `0.9.0` across `backend/version.py`, `pyproject.toml`, and `frontend/sw.js` cache shell.
+- Updated `README.md`, `docs/architecture.md`, `docs/installation.md`, and `docs/maintenance.md` for MVP usage and public-safety compliance.
+
 ## [0.8.0] - 2026-12-28 (Sprint 8: Full Dashboard, Analytics, Weekly Review, Motivation & Backup/Restore)
 ### Added
 - Full interactive customizable Dashboard (`/api/dashboard/summary`, `/api/dashboard/quick-add`, `/api/dashboard/widgets`) with date navigation, live timer bar, Quick Add (Task/Note/Event), today tasks/schedule/habits, overdue alerts, active goals/projects, and widget reordering/visibility.

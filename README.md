@@ -3,7 +3,7 @@
 سامانه شخصی و محلی مدیریت زندگی، وظایف، تقویم شمسی/میلادی، اهداف، پروژه‌ها، عادت‌ها و یادداشت‌ها (**Local-first**, **Offline-capable**, **Windows + Local Web App**).
 
 ## وضعیت فعلی توسعه
-- **نسخه فعلی:** `0.8.0` (**Sprint 8 — داشبورد تعاملی، گزارش‌ها و تحلیل، مرور هفتگی جمعه، انگیزشی و Backup/Restore**)
+- **نسخه فعلی:** `0.9.0` (**Sprint 9 — یکپارچه‌سازی، ممیزی ۱۸ معیار پذیرش و آماده‌سازی MVP**)
 - **پشته فنی:** Python `3.14+`، FastAPI، SQLite (WAL + Foreign Keys)، Vanilla HTML5/CSS3/JS (PWA)، Windows Companion (`ctypes`/WinRT)
 
 ## راه‌اندازی سریع
@@ -17,9 +17,10 @@ python -m companion.app
 - وضعیت سیستم: `http://127.0.0.1:8420/api/system/health`
 - مستندات API (OpenAPI): `http://127.0.0.1:8420/docs`
 
-## اجرای تست‌ها
+## اجرای تست‌ها و بررسی امنیتی
 ```powershell
-pytest
+python -m pytest
+python scripts/check_public_safety.py --all
 ```
 
 ## مستندات تکمیلی

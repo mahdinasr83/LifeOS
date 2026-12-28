@@ -49,7 +49,7 @@ SECRET_PATTERNS: tuple[tuple[str, re.Pattern[str]], ...] = (
     ("GitHub token", re.compile(r"\b(?:ghp|gho|ghu|ghs|ghr)_[A-Za-z0-9]{30,}\b")),
     ("GitHub fine-grained PAT", re.compile(r"\bgithub_pat_[A-Za-z0-9_]{30,}\b")),
     ("Private key block", re.compile(r"-----BEGIN [A-Z0-9 ]*PRIVATE KEY-----")),
-    ("Hardcoded user home path (Windows)", re.compile(r"[A-Za-z]:\\Users\\(?!<user>|Public|Default)[A-Za-z0-9._-]+", re.IGNORECASE)),
+    ("Hardcoded user home path (Windows)", re.compile(r"[A-Za-z]:[\\/]Users[\\/](?!<user>|Public|Default)[A-Za-z0-9._-]+", re.IGNORECASE)),
     ("Hardcoded user home path (POSIX)", re.compile(r"/(?:home|Users)/(?!<user>)[A-Za-z0-9._-]+/")),
 )
 

@@ -78,3 +78,28 @@ class SystemService:
             g_date = parse_jalali_str(jalali).to_gregorian()
 
         return dual_date_info(g_date, self.settings.default_timezone)
+
+    def get_diagnostics(self) -> dict:
+        """Return safe non-sensitive local diagnostics for system maintenance."""
+        db_size = self.db.db_path.stat().st_size if self.db.db_path.exists() else 0
+        with self.db.connection() as conn:
+            tasks_cnt = conn.execute("SELECT COUNT(*) FROM tasks;").fetchone()[0]
+            goals_cnt = conn.execute("SELECT COUNT(*) FROM goals;").fetchone()[0]
+            projects_cnt = conn.execute("SELECT COUNT(*) FROM projects;").fetchone()[0]
+            habits_cnt = conn.execute("SELECT COUNT(*) FROM habits;").fetchone()[0]
+            notes_cnt = conn.execute("SELECT COUNT(*) FROM notes;").fetchone()[0]
+            backups_cnt = conn.execute("SELECT COUNT(*) FROM backup_history;").fetchone()[0]
+        return {
+            "app_version": self.settings.app_version,
+            "schema_version": get_schema_version(self.db),
+            "demo_mode": self.settings.demo_mode,
+            "db_size_bytes": db_size,
+            "counts": {
+                "tasks": tasks_cnt,
+                "goals": goals_cnt,
+                "projects": projects_cnt,
+                "habits": habits_cnt,
+                "notes": notes_cnt,
+                "backups": backups_cnt,
+            },
+        }

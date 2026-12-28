@@ -62,3 +62,12 @@ def toggle_companion_startup(
 ) -> dict:
     """Enable or disable Windows Companion auto-start on user login."""
     return set_startup_enabled(payload.enabled)
+
+
+@router.get("/diagnostics")
+def system_diagnostics(
+    request: Request,
+    _session: AuthenticatedSession = Depends(require_active_session),
+) -> dict:
+    """Return safe local database size and entity count diagnostics."""
+    return _get_service(request).get_diagnostics()
