@@ -341,6 +341,89 @@ export default {
       deleted: "Project deleted."
     }
   },
+  habits: {
+    title: "Habit Tracker",
+    newBtn: "+ New Habit",
+    noItems: "No habits created yet.",
+    types: {
+      simple: "Simple (Done / Not Done)",
+      quantified: "Quantified (minutes, liters, pages...)"
+    },
+    freq: {
+      daily: "Daily",
+      weekly: "Weekly"
+    },
+    fields: {
+      title: "Habit title",
+      type: "Measurement type",
+      unit: "Unit (e.g. min, liters)",
+      targetValue: "Target value",
+      frequency: "Frequency",
+      targetDays: "Days per week",
+      reminderTime: "Reminder time",
+      category: "Category"
+    },
+    labels: {
+      streak: "Current streak",
+      bestStreak: "Best streak",
+      adherence: "30d adherence",
+      days: "days",
+      checkInToday: "Complete Today",
+      doneToday: "Completed Today",
+      logValue: "Log Value",
+      create: "Create Habit",
+      delete: "Delete"
+    }
+  },
+  notes: {
+    title: "Notes & Attachments",
+    newBtn: "+ New Note",
+    searchPlaceholder: "Search title, content, or tags...",
+    noItems: "No notes found.",
+    fields: {
+      title: "Note title",
+      content: "Content",
+      category: "Category",
+      tags: "Tags (comma-separated)",
+      linkTask: "Link to task",
+      linkProject: "Link to project",
+      linkGoal: "Link to goal",
+      linkEvent: "Link to event",
+      pin: "Pin note"
+    },
+    labels: {
+      attachments: "Attachments",
+      uploadFile: "Upload File",
+      linkLocalPath: "Link Local File Path",
+      preview: "Preview",
+      download: "Download",
+      create: "Save Note",
+      delete: "Delete"
+    }
+  },
+  inbox: {
+    title: "Quick Capture Inbox",
+    quickPlaceholder: "Capture any task, note, idea, event, or goal without categorizing...",
+    captureBtn: "Quick Capture",
+    tabs: {
+      unprocessed: "Unprocessed",
+      converted: "Converted",
+      archived: "Archived"
+    },
+    types: {
+      task: "Task",
+      note: "Note",
+      idea: "Idea",
+      event: "Event",
+      goal: "Goal"
+    },
+    labels: {
+      convertTo: "Convert to:",
+      convertBtn: "Convert",
+      archiveBtn: "Archive",
+      noItems: "No items here."
+    }
+  },
   placeholder: {
     inDevelopment: "Scheduled for an Upcoming Sprint",
     description: "Database tables and navigation routing for this module are ready; full interactive functionality will be built in Sprints 3–10."

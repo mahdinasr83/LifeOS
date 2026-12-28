@@ -341,6 +341,89 @@ export default {
       deleted: "پروژه حذف شد."
     }
   },
+  habits: {
+    title: "ردیاب عادت‌ها (Habit Tracker)",
+    newBtn: "+ عادت جدید",
+    noItems: "هنوز عادتی ثبت نشده است.",
+    types: {
+      simple: "ساده (انجام شد / نشد)",
+      quantified: "مقداری (مثلاً دقیقه مطالعه، لیتر آب)"
+    },
+    freq: {
+      daily: "روزانه",
+      weekly: "هفتگی"
+    },
+    fields: {
+      title: "نام عادت",
+      type: "نوع اندازه‌گیری",
+      unit: "واحد (مثلاً دقیقه، لیتر)",
+      targetValue: "مقدار هدف",
+      frequency: "تناوب",
+      targetDays: "روز در هفته",
+      reminderTime: "ساعت یادآوری",
+      category: "دسته‌بندی"
+    },
+    labels: {
+      streak: "استمرار فعلی",
+      bestStreak: "بهترین استمرار",
+      adherence: "پایبندی ۳۰ روزه",
+      days: "روز",
+      checkInToday: "ثبت امروز",
+      doneToday: "امروز انجام شد",
+      logValue: "ثبت مقدار",
+      create: "ایجاد عادت",
+      delete: "حذف"
+    }
+  },
+  notes: {
+    title: "یادداشت‌ها و پیوست‌ها",
+    newBtn: "+ یادداشت جدید",
+    searchPlaceholder: "جست‌وجو در عنوان، متن یا برچسب...",
+    noItems: "هنوز یادداشتی ثبت نشده است.",
+    fields: {
+      title: "عنوان یادداشت",
+      content: "متن یادداشت",
+      category: "دسته‌بندی",
+      tags: "برچسب‌ها (با کاما)",
+      linkTask: "اتصال به تسک",
+      linkProject: "اتصال به پروژه",
+      linkGoal: "اتصال به هدف",
+      linkEvent: "اتصال به رویداد",
+      pin: "سنجاق‌کردن یادداشت"
+    },
+    labels: {
+      attachments: "فایل‌های پیوست",
+      uploadFile: "آپلود فایل",
+      linkLocalPath: "اتصال مسیر محلی فایل",
+      preview: "پیش‌نمایش",
+      download: "دانلود",
+      create: "ذخیره یادداشت",
+      delete: "حذف"
+    }
+  },
+  inbox: {
+    title: "صندوق ورودی سریع (Inbox)",
+    quickPlaceholder: "ثبت سریع ایده، کار، یادداشت یا رویداد بدون دسته‌بندی...",
+    captureBtn: "ثبت سریع",
+    tabs: {
+      unprocessed: "در انتظار بررسی",
+      converted: "منتقل‌شده",
+      archived: "بایگانی"
+    },
+    types: {
+      task: "تسک",
+      note: "یادداشت",
+      idea: "ایده",
+      event: "رویداد",
+      goal: "هدف"
+    },
+    labels: {
+      convertTo: "تبدیل به:",
+      convertBtn: "انتقال",
+      archiveBtn: "بایگانی",
+      noItems: "موردی در این بخش وجود ندارد."
+    }
+  },
   placeholder: {
     inDevelopment: "این بخش در مراحل بعدی اسپرینت پیاده‌سازی می‌شود",
     description: "زیرساخت دیتابیس و ناوبری این بخش آماده است و منطق کامل آن مطابق برنامه اسپرینت‌های ۳ تا ۱۰ اضافه خواهد شد."

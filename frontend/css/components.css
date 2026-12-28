@@ -388,3 +388,31 @@
   background: var(--accent);
   transition: width 0.25s ease;
 }
+
+.habit-strip {
+  display: grid;
+  grid-template-columns: repeat(30, minmax(8px, 1fr));
+  gap: 3px;
+  margin-top: 0.5rem;
+}
+
+.habit-cell {
+  height: 14px;
+  border-radius: 3px;
+  background: var(--bg-subtle);
+  border: 1px solid var(--border-subtle);
+}
+
+.habit-cell.done {
+  background: var(--success);
+  border-color: var(--success);
+}
+
+.preview-box {
+  background: var(--bg-page);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+  padding: 0.75rem;
+  max-height: 360px;
+  overflow: auto;
+}

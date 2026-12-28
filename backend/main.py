@@ -14,6 +14,7 @@ from backend.core.database import DatabaseManager
 from backend.core.exceptions import register_exception_handlers
 from backend.core.migrations import apply_migrations
 from backend.core.security import SecretVault
+from backend.modules.attachments.router import router as attachments_router
 from backend.modules.auth.router import router as auth_router
 from backend.modules.calendar.router import (
     availability_router,
@@ -22,6 +23,9 @@ from backend.modules.calendar.router import (
 )
 from backend.modules.categories.router import router as categories_router
 from backend.modules.goals.router import goals_router, milestones_router
+from backend.modules.habits.router import habit_logs_router, habits_router
+from backend.modules.inbox.router import router as inbox_router
+from backend.modules.notes.router import router as notes_router
 from backend.modules.projects.router import router as projects_router
 from backend.modules.settings.router import router as settings_router
 from backend.modules.system.router import router as system_router
@@ -67,6 +71,11 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     app.include_router(goals_router)
     app.include_router(milestones_router)
     app.include_router(projects_router)
+    app.include_router(habits_router)
+    app.include_router(habit_logs_router)
+    app.include_router(notes_router)
+    app.include_router(attachments_router)
+    app.include_router(inbox_router)
 
     frontend_dir = Path(resolved_settings.frontend_dir)
     if frontend_dir.exists():

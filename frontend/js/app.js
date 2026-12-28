@@ -6,6 +6,9 @@ import { renderAuthPage } from "./pages/auth.js";
 import { renderCalendarPage } from "./pages/calendar.js";
 import { renderDashboardPage } from "./pages/dashboard.js";
 import { renderGoalsPage } from "./pages/goals.js";
+import { renderHabitsPage } from "./pages/habits.js";
+import { renderInboxPage } from "./pages/inbox.js";
+import { renderNotesPage } from "./pages/notes.js";
 import { renderPlaceholderPage } from "./pages/placeholder.js";
 import { renderProjectsPage } from "./pages/projects.js";
 import { renderSettingsPage } from "./pages/settings.js";
@@ -171,6 +174,15 @@ function renderPageContent() {
   }
   if (state.currentPage === "projects") {
     return renderProjectsPage(state);
+  }
+  if (state.currentPage === "habits") {
+    return renderHabitsPage(state);
+  }
+  if (state.currentPage === "notes") {
+    return renderNotesPage(state);
+  }
+  if (state.currentPage === "inbox") {
+    return renderInboxPage(state);
   }
   if (state.currentPage === "settings") {
     return renderSettingsPage(state, actions);

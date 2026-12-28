@@ -4,6 +4,14 @@ All notable changes to **LifeOS** will be documented in this file.
 
 The format is based on Semantic Versioning (`MAJOR.MINOR.PATCH`).
 
+## [0.6.0] - 2026-12-28 (Sprint 6: Habits, Notes, Inbox & Attachments)
+### Added
+- Independent Habit Tracker (`/api/habits`, `/api/habit-logs`) supporting Simple and Quantified habits, daily/weekly adherence, streaks, 30-day continuity strips, and Jalali monthly reports.
+- Notes module (`/api/notes`) with full-text search, pinning, tags, and polymorphic links to Tasks, Projects, Goals, and Events.
+- Attachments module (`/api/attachments`) supporting managed uploads, external local path links, text/image/PDF/Office previews, and strict non-deletion of user-linked external originals.
+- Quick-capture Inbox (`/api/inbox`) with atomic conversion into Tasks, Notes, Events, or Goals.
+- Bilingual Habits, Notes/Attachments, and Inbox UI pages integrated into the main PWA shell.
+
 ## [0.5.0] - 2026-12-28 (Sprint 5: Goals, Milestones & Simple/Advanced Projects)
 ### Added
 - Multi-horizon Goals (`/api/goals`) supporting Short/Mid/Long-term horizons, sub-goals with cycle prevention, weighted milestones, and automatic hybrid progress calculation combining manual %, linked tasks, and weighted milestones.
